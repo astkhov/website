@@ -34,3 +34,9 @@ node_modules/
 dist/
 *.local
 *.tsbuildinfo
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+### Playwright ###
+test-results/
+playwright-report/
