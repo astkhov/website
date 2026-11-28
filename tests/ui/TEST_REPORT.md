@@ -30,7 +30,7 @@ Skips are intentional: responsive executions (21) and the desktop-geometry test 
 Discovered 1 route (+1 asset), tested 1 (+1 asset): 100%.
 
 ## 6. Limitations
-- Menu and social links are placeholders (`#...`); the sections they should lead to do not exist.
+- Menu and social links point to external sites; tests assert `href`/`target`/`rel` only and never follow them.
 - Photos and badges are placeholders, so image rendering is not tested; update `UI-009` when real images are added.
 - No visual-regression baselines, no Firefox/WebKit, no accessibility audit tooling.
 - Tests assert current content from `src/content.ts`; update them when it changes.

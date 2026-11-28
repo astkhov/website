@@ -8,12 +8,12 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Main menu', () => {
   const items = [
-    { label: 'Главная', href: '#home' },
-    { label: 'Портфолио', href: '#portfolio' },
-    { label: 'Какой проект заказать дизайнеру?', href: '#projects' },
-    { label: 'Пресса', href: '#press' },
-    { label: 'Партнеры', href: '#partners' },
-    { label: 'Контакты', href: '#contacts' },
+    { label: 'Главная', href: 'https://www.elenaastakhova.com' },
+    { label: 'Портфолио', href: 'https://www.elenaastakhova.com/proekty' },
+    { label: 'Какой проект заказать дизайнеру?', href: 'https://www.elenaastakhova.com/kakoj-proekt-zakazat-dizajneru' },
+    { label: 'Пресса', href: 'https://www.elenaastakhova.com/pressa' },
+    { label: 'Партнеры', href: 'https://www.elenaastakhova.com/partnery' },
+    { label: 'Контакты', href: 'https://www.elenaastakhova.com/contacts' },
   ]
 
   test('lists all items in order', async ({ page }) => {
@@ -54,10 +54,22 @@ test.describe('Footer', () => {
     await expect(page.getByRole('link', { name: 'lenaasta@mail.ru' })).toHaveAttribute('href', 'mailto:lenaasta@mail.ru')
   })
 
-  test('has four labelled social links', async ({ page }) => {
-    const social = page.locator('footer').getByRole('link', { name: /^(Houzz|Instagram|VK|Telegram)$/ })
-    await expect(social).toHaveCount(4)
-    await expect(page.locator('footer').getByText('Соцсети')).toBeVisible()
+  test('has four labelled social links to the real profiles, opening in a new tab', async ({ page }) => {
+    const socials = [
+      { name: 'Houzz', href: 'https://www.houzz.ru/pro/lenaasta' },
+      { name: 'Instagram', href: 'https://instagram.com/lenaasta' },
+      { name: 'VK', href: 'https://vk.com/elenaastakhovadesign' },
+      { name: 'Telegram', href: 'https://t.me/lenaasta' },
+    ]
+    const footer = page.locator('footer')
+    await expect(footer.getByText('Соцсети')).toBeVisible()
+    await expect(footer.getByRole('link', { name: /^(Houzz|Instagram|VK|Telegram)$/ })).toHaveCount(4)
+    for (const { name, href } of socials) {
+      const link = footer.getByRole('link', { name, exact: true })
+      await expect(link).toHaveAttribute('href', href)
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', 'noreferrer')
+    }
   })
 })
 

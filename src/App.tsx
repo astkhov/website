@@ -54,7 +54,7 @@ export default function App() {
         <Photo src={hero} className="hero" label="Interior" />
       </div>
 
-      <footer className="footer" id="contacts">
+      <footer className="footer">
         <div className="footer__legal">
           <p>{copyright}</p>
           <p>{rights}</p>
@@ -67,7 +67,7 @@ export default function App() {
           <ul>
             {socials.map(({ label, href }) => (
               <li key={label}>
-                <a href={href} aria-label={label} className="social" />
+                <a href={href} aria-label={label} className="social" target="_blank" rel="noreferrer" />
               </li>
             ))}
           </ul>

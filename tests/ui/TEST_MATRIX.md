@@ -16,7 +16,7 @@ Google Fonts requests are stubbed (`stubFonts`) so runs are deterministic and wo
 | UI-009 | Photos | Portrait, hero, 3 badges render as placeholders | Medium | Passed | components/site.spec.ts |
 | UI-010 | Footer | Copyright and rights notice | Medium | Passed | components/site.spec.ts |
 | UI-011 | Footer | Email is a `mailto:` link | High | Passed | components/site.spec.ts |
-| UI-012 | Footer | Four labelled social links + heading | Medium | Passed | components/site.spec.ts |
+| UI-012 | Footer | Four social links: href, new tab, rel + heading | Medium | Passed | components/site.spec.ts |
 | UI-013 | Layout | Desktop geometry: panel at x=230 (643 wide), hero 873 to viewport edge | Medium | Passed (desktop); Skipped (mobile) | components/site.spec.ts |
 | UI-014 | Responsive | No horizontal overflow at 320/375/430/768/1024/1280/1920 | High | Passed | responsive/responsive.spec.ts |
 | UI-015 | Responsive | Brand, menu, footer text and all links within viewport at all seven sizes | High | Passed | responsive/responsive.spec.ts |
