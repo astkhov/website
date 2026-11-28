@@ -22,11 +22,15 @@ There is no linter configured.
 - `src/App.tsx` — renders the page from `profile`. Images with an empty path render as striped placeholders (`Photo` component); put real files in `public/` and set `portrait`, `hero`, `badges` in `content.ts`.
 - `src/styles.css` — all styling. Desktop layout is a fixed grid (230px white margin, 643px dark panel with absolutely positioned children, hero photo filling the rest, 688px tall); below 1000px it stacks into one column. Fonts (Forum, Jura, Hind) come from Google Fonts via `@import`.
 - Two tsconfigs are referenced from `tsconfig.json`: `tsconfig.app.json` (strict, `src/`) and `tsconfig.node.json` (`vite.config.ts`).
-- Menu and social links are placeholders (`#...`); the original site's other pages are not implemented.
+- Menu and social links point to the real pages on elenaastakhova.com and the real social profiles (social links open in a new tab); the original site's other pages are not implemented here.
 
 ## Tests
 
 Playwright UI tests live in `tests/ui/` (`routes/`, `components/`, `responsive/`, `helpers/`). `TEST_MATRIX.md`, `ROUTE_INVENTORY.md` and `TEST_REPORT.md` document coverage; update them with the tests. Tests assert the current text in `content.ts`, so update them when content changes. Every test stubs Google Fonts via `stubFonts` so it works offline.
+
+## CI/CD
+
+`.github/workflows/ci-cd.yml` (GitHub Actions): on every push to `main`, every pull request and manual dispatch, the `test` job runs `npm ci`, `npm run build` (typecheck + build) and `npx playwright test` (the Playwright report is uploaded as an artifact). On pushes to `main` only, the `deploy` job then rebuilds with `VITE_BASE=/<repo>/` and publishes `dist/` to GitHub Pages. `vite.config.ts` reads `VITE_BASE` for the `base` path (default `/`, so local dev and tests are unaffected). Pages must be enabled once in the repo: Settings > Pages > Source: GitHub Actions.
 
 ## Environment
 
