@@ -1,31 +1,62 @@
-// All editable card content lives here. Replace the placeholders with real details.
+// All editable site content lives here. Put your own photos into /public and reference them below.
 
-export interface ContactLink {
+export interface NavItem {
   label: string
   href: string
-  /** Text shown next to the label */
-  display: string
+}
+
+export interface SocialLink {
+  label: string
+  href: string
 }
 
 export interface Profile {
   name: string
-  title: string
+  subtitle: string
+  headline: string
   tagline: string
-  location: string
-  skills: string[]
-  links: ContactLink[]
+  bio: string[]
+  /** Path to portrait photo in /public, e.g. '/portrait.jpg'. Empty string shows a placeholder. */
+  portrait: string
+  /** Path to the large hero photo in /public. Empty string shows a placeholder. */
+  hero: string
+  /** Award / rating badges in /public. Empty strings show placeholders. */
+  badges: string[]
+  nav: NavItem[]
+  email: string
+  copyright: string
+  rights: string
+  socials: SocialLink[]
 }
 
 export const profile: Profile = {
-  name: 'Your Name',
-  title: 'Software Engineer',
-  tagline: 'I build fast, accessible and well-crafted software.',
-  location: 'City, Country',
-  skills: ['TypeScript', 'React', 'Node.js', 'Java', 'Cloud'],
-  links: [
-    { label: 'Email', href: 'mailto:hello@example.com', display: 'hello@example.com' },
-    { label: 'Phone', href: 'tel:+10000000000', display: '+1 000 000 0000' },
-    { label: 'GitHub', href: 'https://github.com/your-handle', display: 'github.com/your-handle' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/your-handle', display: 'linkedin.com/in/your-handle' },
+  name: 'ELENA ASTAKHOVA',
+  subtitle: 'ARCHITECTURE & INTERIOR DESIGN',
+  headline: 'Елена Астахова — Архитектор, Дизайнер интерьера.',
+  tagline: 'Создаю интерьеры продуманные до мелочей.',
+  // Replace with your own text.
+  bio: [
+    'Здесь расскажите о своём образовании и опыте работы.',
+    'Здесь расскажите о подходе к проектированию интерьеров.',
+  ],
+  portrait: '',
+  hero: '',
+  badges: ['', '', ''],
+  nav: [
+    { label: 'Главная', href: '#home' },
+    { label: 'Портфолио', href: '#portfolio' },
+    { label: 'Какой проект заказать дизайнеру?', href: '#projects' },
+    { label: 'Пресса', href: '#press' },
+    { label: 'Партнеры', href: '#partners' },
+    { label: 'Контакты', href: '#contacts' },
+  ],
+  email: 'lenaasta@mail.ru',
+  copyright: '© 2023  Елена Астахова',
+  rights: 'ВСЕ ПРАВА ЗАЩИЩЕНЫ',
+  socials: [
+    { label: 'Houzz', href: '#' },
+    { label: 'Instagram', href: '#' },
+    { label: 'VK', href: '#' },
+    { label: 'Telegram', href: '#' },
   ],
 }

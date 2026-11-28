@@ -9,3 +9,10 @@ export function trackErrors(page: Page): string[] {
   })
   return errors
 }
+
+/** Stubs the Google Fonts stylesheet so tests are deterministic and work offline. */
+export async function stubFonts(page: Page): Promise<void> {
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
+    route.fulfill({ contentType: 'text/css', body: '' }),
+  )
+}

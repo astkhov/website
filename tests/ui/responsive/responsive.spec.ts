@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test'
+import { stubFonts } from '../helpers/console'
 
 const viewports = [
   { name: 'mobile-small', width: 320, height: 700 },
   { name: 'mobile', width: 375, height: 812 },
   { name: 'mobile-large', width: 430, height: 932 },
   { name: 'tablet', width: 768, height: 1024 },
+  { name: 'small-desktop', width: 1024, height: 768 },
   { name: 'desktop', width: 1280, height: 800 },
   { name: 'large-desktop', width: 1920, height: 1080 },
 ]
@@ -16,9 +18,13 @@ for (const vp of viewports) {
   test.describe(`${vp.name} ${vp.width}x${vp.height}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } })
 
-    test('no horizontal overflow', async ({ page }) => {
+    test.beforeEach(async ({ page }) => {
+      await stubFonts(page)
       await page.goto('/')
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    })
+
+    test('no horizontal overflow', async ({ page }) => {
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
@@ -26,10 +32,9 @@ for (const vp of viewports) {
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
     })
 
-    test('card and all contact links fit within the viewport width', async ({ page }) => {
-      await page.goto('/')
-      const boxes = [page.getByRole('article'), ...(await page.getByRole('link').all())]
-      for (const el of boxes) {
+    test('brand, menu, footer text and all links fit within the viewport width', async ({ page }) => {
+      const targets = [page.locator('.brand'), page.locator('.menu'), page.locator('.footer__legal'), ...(await page.getByRole('link').all())]
+      for (const el of targets) {
         const box = await el.boundingBox()
         expect(box).not.toBeNull()
         expect(box!.x).toBeGreaterThanOrEqual(0)
@@ -37,11 +42,11 @@ for (const vp of viewports) {
       }
     })
 
-    test('all content is present and reachable', async ({ page }) => {
-      await page.goto('/')
-      await expect(page.getByRole('link')).toHaveCount(4)
-      await page.getByRole('link', { name: /^LinkedIn/ }).scrollIntoViewIfNeeded()
-      await expect(page.getByRole('link', { name: /^LinkedIn/ })).toBeInViewport()
+    test('all content is present and the footer is reachable', async ({ page }) => {
+      await expect(page.getByRole('link')).toHaveCount(11) // 6 menu + 1 email + 4 social
+      const email = page.getByRole('link', { name: 'lenaasta@mail.ru' })
+      await email.scrollIntoViewIfNeeded()
+      await expect(email).toBeInViewport()
     })
   })
 }

@@ -1,53 +1,78 @@
 import { profile } from './content'
 
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .slice(0, 2)
-    .join('')
+function Photo({ src, className, label }: { src: string; className: string; label: string }) {
+  return src ? (
+    <img className={className} src={src} alt={label} />
+  ) : (
+    <div className={`${className} placeholder`} role="img" aria-label={label} />
+  )
 }
 
 export default function App() {
-  const { name, title, tagline, location, skills, links } = profile
+  const { name, subtitle, headline, tagline, bio, portrait, hero, badges, nav, email, copyright, rights, socials } =
+    profile
 
   return (
-    <main className="page">
-      <article className="card" aria-labelledby="name">
-        <header className="card__header">
-          <div className="avatar" aria-hidden="true">
-            {initials(name)}
-          </div>
-          <div>
-            <h1 id="name">{name}</h1>
-            <p className="title">{title}</p>
-            <p className="location">{location}</p>
-          </div>
-        </header>
+    <div className="site" id="home">
+      <div className="stage">
+        <section className="panel">
+          <header className="brand">
+            <h1 className="brand__name">{name}</h1>
+            <p className="brand__subtitle">{subtitle}</p>
+          </header>
 
-        <p className="tagline">{tagline}</p>
+          <nav className="menu" aria-label="Main">
+            <ul>
+              {nav.map(({ label, href }, i) => (
+                <li key={label}>
+                  <a href={href} className={i === 0 ? 'active' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <section aria-label="Skills">
-          <ul className="chips">
-            {skills.map((skill) => (
-              <li key={skill}>{skill}</li>
+          <div className="intro">
+            <p>{headline}</p>
+            <p>{tagline}</p>
+            {bio.map((paragraph) => (
+              <p key={paragraph} className="intro__bio">
+                {paragraph}
+              </p>
             ))}
-          </ul>
+            <div className="badges">
+              {badges.slice(0, 3).map((src, i) => (
+                <Photo key={i} src={src} className="badge" label={`Badge ${i + 1}`} />
+              ))}
+            </div>
+          </div>
+
+          <Photo src={portrait} className="portrait" label={name} />
         </section>
 
-        <section aria-label="Contact">
-          <ul className="links">
-            {links.map(({ label, href, display }) => (
+        <Photo src={hero} className="hero" label="Interior" />
+      </div>
+
+      <footer className="footer" id="contacts">
+        <div className="footer__legal">
+          <p>{copyright}</p>
+          <p>{rights}</p>
+        </div>
+        <a className="footer__mail" href={`mailto:${email}`}>
+          {email}
+        </a>
+        <div className="footer__social">
+          <p>Соцсети</p>
+          <ul>
+            {socials.map(({ label, href }) => (
               <li key={label}>
-                <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                  <span className="links__label">{label}</span>
-                  <span>{display}</span>
-                </a>
+                <a href={href} aria-label={label} className="social" />
               </li>
             ))}
           </ul>
-        </section>
-      </article>
-    </main>
+        </div>
+      </footer>
+    </div>
   )
 }

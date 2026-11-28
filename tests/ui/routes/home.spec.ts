@@ -1,26 +1,25 @@
 import { test, expect } from '@playwright/test'
-import { trackErrors } from '../helpers/console'
+import { stubFonts, trackErrors } from '../helpers/console'
+
+test.beforeEach(async ({ page }) => {
+  await stubFonts(page)
+})
 
 test.describe('Home page (/)', () => {
-  test('loads with correct title, meta and heading', async ({ page }) => {
+  test('loads with correct title, language, meta and heading', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveURL(/\/$/)
-    await expect(page).toHaveTitle('Your Name — Business Card')
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Personal business card website')
-    await expect(page.getByRole('main')).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1, name: 'Your Name' })).toBeVisible()
+    await expect(page).toHaveTitle('Дизайнер интерьера | Санкт-Петербург | Астахова Елена')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Дизайн интерьера в Санкт-Петербурге')
+    await expect(page.getByRole('heading', { level: 1, name: 'ELENA ASTAKHOVA' })).toBeVisible()
   })
 
-  test('renders profile details', async ({ page }) => {
+  test('renders brand subtitle, headline and tagline', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByText('Software Engineer')).toBeVisible()
-    await expect(page.getByText('City, Country')).toBeVisible()
-    await expect(page.getByText('I build fast, accessible and well-crafted software.')).toBeVisible()
-  })
-
-  test('article is labelled by the name heading', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByRole('article', { name: 'Your Name' })).toBeVisible()
+    await expect(page.getByText('ARCHITECTURE & INTERIOR DESIGN')).toBeVisible()
+    await expect(page.getByText('Елена Астахова — Архитектор, Дизайнер интерьера.')).toBeVisible()
+    await expect(page.getByText('Создаю интерьеры продуманные до мелочей.')).toBeVisible()
   })
 
   test('has no console errors or uncaught exceptions', async ({ page }) => {
@@ -36,8 +35,8 @@ test.describe('Home page (/)', () => {
     expect(res.headers()['content-type']).toContain('svg')
   })
 
-  test('unknown route falls back to the card (no router, no 404 page)', async ({ page }) => {
+  test('unknown route falls back to the home page (no router, no 404 page)', async ({ page }) => {
     await page.goto('/does-not-exist')
-    await expect(page.getByRole('heading', { level: 1, name: 'Your Name' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'ELENA ASTAKHOVA' })).toBeVisible()
   })
 })

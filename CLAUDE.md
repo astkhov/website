@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-One-page business card website. Stack: React 19, TypeScript 7, Vite 8 (ES modules, no router, no backend).
+One-page portfolio landing site for an interior designer (layout modelled on elenaastakhova.com). Stack: React 19, TypeScript 7, Vite 8 (ES modules, no router, no backend).
 
 ## Commands
 
@@ -12,15 +12,21 @@ One-page business card website. Stack: React 19, TypeScript 7, Vite 8 (ES module
 - `npm run build` — typecheck (`tsc -b`) then production build into `dist/`
 - `npm run typecheck` — typecheck only
 - `npm run preview` — serve the built `dist/`
+- `npx playwright test` — run UI tests (Chromium desktop + Pixel 7); starts the dev server on port 5173 if it is not running. HTML report: `npx playwright show-report`
 
-There is no test runner or linter configured.
+There is no linter configured.
 
 ## Architecture
 
-- `src/content.ts` — the single source of truth for card content (`profile`: name, title, tagline, skills, contact links). The values are placeholders ("Your Name", example.com); edit this file to change what the page shows rather than editing JSX.
-- `src/App.tsx` — renders the card from `profile`; avatar initials are derived from the name.
-- `src/styles.css` — all styling; colors are CSS variables on `:root` with a `prefers-color-scheme: dark` override.
+- `src/content.ts` — the single source of truth for page content (`profile`: name, subtitle, headline, tagline, bio paragraphs, image paths, menu items, email, copyright, social links). Edit this file to change what the page shows rather than editing JSX.
+- `src/App.tsx` — renders the page from `profile`. Images with an empty path render as striped placeholders (`Photo` component); put real files in `public/` and set `portrait`, `hero`, `badges` in `content.ts`.
+- `src/styles.css` — all styling. Desktop layout is a fixed grid (230px white margin, 643px dark panel with absolutely positioned children, hero photo filling the rest, 688px tall); below 1000px it stacks into one column. Fonts (Forum, Jura, Hind) come from Google Fonts via `@import`.
 - Two tsconfigs are referenced from `tsconfig.json`: `tsconfig.app.json` (strict, `src/`) and `tsconfig.node.json` (`vite.config.ts`).
+- Menu and social links are placeholders (`#...`); the original site's other pages are not implemented.
+
+## Tests
+
+Playwright UI tests live in `tests/ui/` (`routes/`, `components/`, `responsive/`, `helpers/`). `TEST_MATRIX.md`, `ROUTE_INVENTORY.md` and `TEST_REPORT.md` document coverage; update them with the tests. Tests assert the current text in `content.ts`, so update them when content changes. Every test stubs Google Fonts via `stubFonts` so it works offline.
 
 ## Environment
 
