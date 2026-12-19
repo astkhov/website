@@ -1,56 +1,43 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Overview
-
-One-page portfolio landing site for an interior designer (layout modelled on elenaastakhova.com). Stack: React 19, TypeScript 7, Vite 8 (ES modules, no router, no backend).
+Portfolio site of interior designer Elena Astakhova, a clone of https://www.elenaastakhova.com/. The original is the reference for look, texts and behaviour. Static React + Vite site without a backend; pages are hash routes (`src/App.tsx`), so deep links work on GitHub Pages.
 
 ## Commands
 
-- `npm run dev` — start the Vite dev server
-- `npm run build` — typecheck (`tsc -b`) then production build into `dist/`
-- `npm run typecheck` — typecheck only
-- `npm run preview` — serve the built `dist/`
-- `npx playwright test` — run UI tests (Chromium desktop + Pixel 7); starts the dev server on port 5173 if it is not running. HTML report: `npx playwright show-report`
+Scripts are in `package.json`. `npm run build` is also the typecheck; there is no linter.
 
-There is no linter configured.
+`npx playwright test` runs the UI tests on desktop and mobile. It reuses whatever is already serving port 5173, so make sure that is this project.
 
-## Architecture
+## Conventions
 
-- Hash routing in `src/App.tsx` (`#/`, `#/proekty`, `#/kakoj-proekt`, `#/kakoj-proekt/1..5`, `#/pressa`, `#/partnery`), so deep links work on GitHub Pages. Pages are in `src/pages/`; `Sidebar.tsx` and `Footer.tsx` are shared.
-- `src/texts.ts` — long texts (home bio, project descriptions, contacts intro) copied from the original site. `ProjectText.tsx` renders them.
-- The contacts form has no backend: submitting opens the visitor's mail app (`mailto:`).
-- `Lightbox.tsx` is the full-screen viewer on the press page; tab titles come from `pageTitle()` in `content.ts`.
-- `неиспользуемые/` holds files from the site export that the site does not use (git-ignored).
-- `src/content.ts` — text, menu, social links, project types and their PDF file names.
-- `src/media.ts` — image paths (under `public/img/`) for home, portfolio, press and partners. Use `asset()` from `src/asset.ts` for any file in `public/` so the deploy base path is respected.
-- `public/img/` holds web-sized copies, `public/docs/` the PDFs. Full-size source photos are in `originals/` (git-ignored).
-- `src/styles.css` — all styling; desktop is a centred 980px frame with full-bleed backgrounds matching elenaastakhova.com, below 1000px it stacks.
-- Two tsconfigs are referenced from `tsconfig.json`: `tsconfig.app.json` (strict, `src/`) and `tsconfig.node.json` (`vite.config.ts`).
+- Reference every file in `public/` through `asset()` (`src/asset.ts`), which adds the deploy base path.
+- Content lives apart from components: `src/content.ts` (menu, links, project types, PDF names, tab titles), `src/texts.ts` (long texts copied from the original), `src/media.ts` (image paths).
+- Desktop is a centred 980px frame with full-bleed backgrounds; below 1000px it stacks. Check layout changes at both.
+- The contacts form opens the visitor's mail app (`mailto:`).
 
 ## Tests
 
-Playwright UI tests live in `tests/ui/` (`routes/`, `components/`, `responsive/`, `helpers/`). `TEST_MATRIX.md`, `ROUTE_INVENTORY.md` and `TEST_REPORT.md` document coverage; update them with the tests. Tests assert the current text in `content.ts`, so update them when content changes. Every test stubs Google Fonts via `stubFonts` so it works offline.
+A change to content or UI includes, in the same change, the specs in `tests/ui/` (they assert the current text) and the coverage notes `TEST_MATRIX.md`, `ROUTE_INVENTORY.md`, `TEST_REPORT.md` beside them. New tests call `stubFonts` so they run offline.
 
-## CI/CD
+## Folders outside git
 
-`.github/workflows/ci-cd.yml` (GitHub Actions): on every push to `main`, every pull request and manual dispatch, the `test` job runs `npm ci`, `npm run build` (typecheck + build) and `npx playwright test` (the Playwright report is uploaded as an artifact). On pushes to `main` only, the `deploy` job then rebuilds with `VITE_BASE=/<repo>/` and publishes `dist/` to GitHub Pages. `vite.config.ts` reads `VITE_BASE` for the `base` path (default `/`, so local dev and tests are unaffected). Pages must be enabled once in the repo: Settings > Pages > Source: GitHub Actions.
+- `originals/`: the only copy of the full-size photos (`public/img/` holds web-sized versions). Keep it; `git clean -X` would delete it.
+- `неиспользуемые/`: files from the original site export that the site does not use.
 
-## Environment
+## Deploy
 
-IntelliJ IDEA project, JDK setting is irrelevant to this TypeScript code. Requires Node 20.19+ / 22.12+ (Vite 8).
+`.github/workflows/ci-cd.yml` tests pull requests and pushes to `main`, and deploys `main` to GitHub Pages with `VITE_BASE=/<repo>/`. A push to a branch without a pull request runs nothing. The repository setting Pages > Source must be "GitHub Actions".
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues and specs live in GitHub Issues (`astkhov/website`), managed with `gh`. See `docs/agents/issue-tracker.md`.
+Issues and specs live in GitHub Issues (`astkhov/website`), managed with `gh`. Read `docs/agents/issue-tracker.md` before creating, reading or updating one.
 
 ### Triage labels
 
-Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Read `docs/agents/triage-labels.md` when triaging.
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. Read `docs/agents/domain.md` before exploring the codebase.
