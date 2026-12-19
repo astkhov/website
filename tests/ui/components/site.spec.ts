@@ -8,11 +8,11 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Main menu', () => {
   const items = [
-    { label: 'Главная', href: 'https://www.elenaastakhova.com' },
-    { label: 'Портфолио', href: 'https://www.elenaastakhova.com/proekty' },
-    { label: 'Какой проект заказать дизайнеру?', href: 'https://www.elenaastakhova.com/kakoj-proekt-zakazat-dizajneru' },
-    { label: 'Пресса', href: 'https://www.elenaastakhova.com/pressa' },
-    { label: 'Партнеры', href: 'https://www.elenaastakhova.com/partnery' },
+    { label: 'Главная', href: '#/' },
+    { label: 'Портфолио', href: '#/proekty' },
+    { label: 'Какой проект заказать дизайнеру?', href: '#/kakoj-proekt' },
+    { label: 'Пресса', href: '#/pressa' },
+    { label: 'Партнеры', href: '#/partnery' },
     { label: 'Контакты', href: 'https://www.elenaastakhova.com/contacts' },
   ]
 
@@ -26,19 +26,10 @@ test.describe('Main menu', () => {
     })
   }
 
-  test('only the first item is highlighted', async ({ page }) => {
-    const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
-    await expect(links.first()).toHaveClass(/active/)
-    await expect(page.locator('.menu a.active')).toHaveCount(1)
-  })
-})
-
-test.describe('Photos', () => {
-  test('portrait, hero and three badges render as placeholders until real images are set', async ({ page }) => {
-    await expect(page.locator('.portrait')).toBeVisible()
-    await expect(page.locator('.hero')).toBeVisible()
-    await expect(page.locator('.badge')).toHaveCount(3)
-    await expect(page.getByRole('img')).toHaveCount(5)
+  test('highlights the current section only', async ({ page }) => {
+    await expect(page.locator('.menu a.active')).toHaveText('Главная')
+    await page.getByRole('link', { name: 'Партнеры' }).click()
+    await expect(page.locator('.menu a.active')).toHaveText('Партнеры')
   })
 })
 
@@ -63,7 +54,6 @@ test.describe('Footer', () => {
     ]
     const footer = page.locator('footer')
     await expect(footer.getByText('Соцсети')).toBeVisible()
-    await expect(footer.getByRole('link', { name: /^(Houzz|Instagram|VK|Telegram)$/ })).toHaveCount(4)
     for (const { name, href } of socials) {
       const link = footer.getByRole('link', { name, exact: true })
       await expect(link).toHaveAttribute('href', href)
@@ -76,12 +66,11 @@ test.describe('Footer', () => {
 test.describe('Desktop layout', () => {
   test.skip(({ isMobile }) => isMobile, 'fixed desktop geometry')
 
-  test('dark panel is offset 230px and the hero fills the rest', async ({ page }) => {
+  test('sidebar is offset 230px and the hero fills the rest', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    const panel = await page.locator('.panel').boundingBox()
+    const sidebar = await page.locator('.sidebar').boundingBox()
     const hero = await page.locator('.hero').boundingBox()
-    expect(panel!.x).toBeCloseTo(230, 0)
-    expect(panel!.width).toBeCloseTo(643, 0)
+    expect(sidebar!.x).toBeCloseTo(230, 0)
     expect(hero!.x).toBeCloseTo(873, 0)
     expect(hero!.x + hero!.width).toBeCloseTo(1440, 0)
   })

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Forum&family=Jura&family=Hind&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=Jura&family=Hind&family=Lobster&display=swap');
 
 :root {
   --panel: #242424;
@@ -21,6 +21,8 @@ body {
 }
 
 h1,
+h2,
+h3,
 p,
 ul {
   margin: 0;
@@ -40,25 +42,51 @@ a {
   min-height: 100vh;
 }
 
-/* ---------- Main stage: dark panel + hero photo ---------- */
-.stage {
-  display: grid;
-  grid-template-columns: 230px 643px 1fr;
-  height: 688px;
+/* ---------- Layout: a centred 980px frame with full-bleed backgrounds ---------- */
+.site {
+  --gutter: max(0px, calc((100% - 980px) / 2));
 }
 
-.panel {
+.stage {
+  display: grid;
+  grid-template-columns: var(--gutter) 203px 440px 1fr;
+  grid-template-rows: 688px;
+}
+
+.sidebar {
   grid-column: 2;
+  grid-row: 1;
   position: relative;
   background: var(--panel);
   color: var(--white);
 }
 
+.content {
+  grid-column: 3 / -1;
+  grid-row: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.stage--home,
+.stage--portfolio {
+  background: var(--panel);
+}
+
+.stage--press,
+.stage--partners {
+  background: linear-gradient(to right, var(--panel) calc(var(--gutter) + 203px), transparent 0);
+}
+
+.stage--partners .content {
+  background: #a5c8ce;
+}
+
 .brand {
   position: absolute;
-  inset: 20px 0 auto 0;
-  width: 205px;
-  margin: 0 12px;
+  top: 20px;
+  left: 7px;
+  width: 184px;
   text-align: center;
 }
 
@@ -71,7 +99,6 @@ a {
 }
 
 .brand__subtitle {
-  margin-top: 22px;
   font-family: var(--font-head);
   font-size: 20px;
   line-height: 38px;
@@ -80,9 +107,9 @@ a {
 
 .menu {
   position: absolute;
-  top: 231px;
+  top: 241px;
   left: 0;
-  width: 205px;
+  width: 206px;
   text-align: center;
   font-size: 12px;
 }
@@ -97,14 +124,15 @@ a {
   color: var(--accent);
 }
 
+/* ---------- Home: content starts 433px into the 1440px design ---------- */
 .intro {
   position: absolute;
   top: 231px;
-  left: 206px;
+  left: 3px;
   width: 303px;
   font-size: 14px;
   line-height: 17px;
-  color: #fff;
+  color: var(--white);
 }
 
 .intro p + p {
@@ -115,93 +143,305 @@ a {
   text-indent: 20px;
 }
 
-.badges {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
-}
-
-.badge {
-  width: 227px;
-  height: 48px;
-  border: 1px solid #555;
-}
-
 .portrait {
   position: absolute;
   top: 231px;
-  left: 508px;
+  left: 305px;
   width: 134px;
   height: 305px;
   object-fit: cover;
 }
 
+.badge {
+  position: absolute;
+  object-fit: contain;
+}
+
+.badge--diploma1,
+.badge--diploma2,
+.badge--idea {
+  left: 3px;
+  width: 227px;
+}
+
+.badge--diploma1 { top: 509px; height: 43px; }
+.badge--diploma2 { top: 557px; height: 43px; }
+.badge--idea { top: 605px; height: 62px; }
+
+.badge--houzz2019,
+.badge--houzz2020 {
+  top: 591px;
+  width: 78px;
+  height: 78px;
+}
+
+.badge--houzz2019 { left: 263px; }
+.badge--houzz2020 { left: 351px; }
+
 .hero {
-  grid-column: 3;
+  position: absolute;
+  top: 0;
+  left: 440px;
+  width: calc(100% - 440px);
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Portfolio ---------- */
+.slideshow {
+  position: absolute;
+  top: 124px;
+  left: 109px;
+  width: 644px;
+  height: 441px;
+}
+
+.slideshow__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.placeholder {
-  background: repeating-linear-gradient(45deg, #333, #333 8px, #3a3a3a 8px, #3a3a3a 16px);
+.arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 40px;
+  height: 64px;
+  border: 0;
+  background: rgb(0 0 0 / 35%);
+  color: var(--white);
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.arrow--prev { left: 14px; }
+.arrow--next { right: 14px; }
+
+/* ---------- Press ---------- */
+.flourish {
+  display: block;
+  width: 140px;
+  height: 26px;
+  margin: 42px 0 0 318px;
+  color: #222;
+}
+
+.press__main {
+  position: absolute;
+  top: 115px;
+  left: 100px;
+  width: 674px;
+  height: 416px;
+  margin: 0;
+}
+
+.press__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.press__main figcaption {
+  position: absolute;
+  bottom: 135px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--white);
+  font-size: 22px;
+  text-shadow: 0 0 6px #000;
+}
+
+.press__thumbs {
+  position: absolute;
+  top: 177px;
+  left: 10px;
+}
+
+.press__thumbs button {
+  display: block;
+  width: 82px;
+  height: 62px;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.press__thumbs button[aria-pressed='true'] {
+  border-color: #555;
+}
+
+.press__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.press__main ~ .flourish {
+  position: absolute;
+  top: 520px;
+  left: 0;
+}
+
+.press__site {
+  position: absolute;
+  top: 601px;
+  left: 68px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  font-family: Lobster, cursive;
+  font-size: 34px;
+}
+
+.press__site img {
+  display: block;
+  width: 240px;
+  background: #222;
+}
+
+/* ---------- Partners ---------- */
+.partners {
+  position: absolute;
+  top: 131px;
+  left: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 230px);
+  grid-auto-rows: 76px;
+  gap: 24px 32px;
+}
+
+.partners li {
+  display: flex;
+  justify-content: center;
+}
+
+.partners img {
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 8px rgb(0 0 0 / 35%));
+}
+
+/* ---------- Project types and project pages ---------- */
+.types {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 778px;
+}
+
+.types a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 136.6px;
+  color: var(--white);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 778px;
+  padding: 72px 20px 24px;
+  text-align: center;
+  color: #242424;
+}
+
+.project h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.project h3 {
+  margin: 140px 0 24px;
+  font-size: 15px;
+  color: #23178f;
+}
+
+.project__docs {
+  display: flex;
+  gap: 60px;
+}
+
+.project__docs a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.pdf {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 78px;
+  border: 2px solid #cfd4da;
+  border-top: 22px solid #ea4a35;
+  border-radius: 6px;
+  color: #ea4a35;
+  font-weight: 700;
+}
+
+.project__back {
+  margin-top: 40px;
+  padding: 4px 28px;
+  border: 2px solid #d3d6da;
+  border-radius: 20px;
+  font-size: 14px;
 }
 
 /* ---------- Footer ---------- */
 .footer {
-  display: grid;
-  grid-template-columns: 230px 1fr 1fr 1fr;
-  align-items: start;
-  padding: 24px 0;
+  position: relative;
+  height: 340px;
+  margin-left: var(--gutter);
   font-size: 12px;
   line-height: 16px;
   color: #555;
 }
 
-.footer__legal {
-  grid-column: 2;
-  padding-left: 40px;
+.footer > * {
+  position: absolute;
 }
 
-.footer__mail {
-  grid-column: 3;
-  padding: 6px 0 0 130px;
-  white-space: nowrap;
-}
-
-.footer__social {
-  grid-column: 4;
-  padding-left: 100px;
-}
+.footer__legal { top: 31px; left: 271px; }
+.footer__mail { top: 38px; left: 541px; }
+.footer__social { top: 14px; left: 738px; }
+.footer__social p { text-align: center; padding-right: 8px; }
 
 .footer__social ul {
   display: flex;
-  gap: 14px;
-  margin-top: 4px;
+  gap: 12px;
+  margin-top: 2px;
 }
 
-.footer__social p {
-  margin-left: 70px;
-}
-
-.social {
+.social,
+.social svg {
   display: block;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: #888;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .stage {
+  .stage,
+  .stage--press,
+  .stage--partners {
     display: block;
-    height: auto;
+    background: none;
   }
 
-  .panel {
-    grid-column: auto;
+  .sidebar,
+  .content {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -209,18 +449,37 @@ a {
     padding: 20px 16px 32px;
   }
 
+  .stage--home .content,
+  .stage--portfolio .content {
+    background: var(--panel);
+  }
+
+  .stage--partners .content {
+    background: #a5c8ce;
+  }
+
   .brand,
   .menu,
   .intro,
-  .portrait {
+  .portrait,
+  .badge,
+  .hero,
+  .slideshow,
+  .press__main,
+  .press__thumbs,
+  .press__main ~ .flourish,
+  .press__site,
+  .partners,
+  .types {
     position: static;
-    width: 100%;
-    max-width: 420px;
     margin: 0;
   }
 
-  .portrait {
-    height: 320px;
+  .brand,
+  .menu,
+  .intro {
+    width: 100%;
+    max-width: 420px;
   }
 
   .menu li {
@@ -228,8 +487,94 @@ a {
     line-height: 40px;
   }
 
+  .portrait {
+    width: 190px;
+    height: 430px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
   .hero {
-    height: 320px;
+    width: 100%;
+    height: 420px;
+  }
+
+  .slideshow {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 644px;
+    height: auto;
+    aspect-ratio: 644 / 441;
+  }
+
+  .press__main {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 674px;
+    height: auto;
+    aspect-ratio: 674 / 416;
+  }
+
+  .press__main figcaption {
+    bottom: 30%;
+    font-size: 16px;
+  }
+
+  .press__thumbs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .press__thumbs button {
+    width: 64px;
+  }
+
+  .press__site {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 26px;
+  }
+
+  .partners {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    width: 100%;
+  }
+
+  .types {
+    width: 100%;
+  }
+
+  .types a {
+    height: 90px;
+    padding: 0 12px;
+    font-size: 17px;
+    text-align: center;
+  }
+
+  .project {
+    max-width: none;
+    padding-top: 24px;
+  }
+
+  .project h2 {
+    font-size: 24px;
+  }
+
+  .project h3 {
+    margin: 0;
+  }
+
+  .project__docs {
+    gap: 24px;
   }
 
   .footer {
@@ -237,16 +582,41 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 12px;
+    height: auto;
+    margin: 0;
+    padding: 24px 16px;
     text-align: center;
   }
 
-  .footer__legal,
-  .footer__mail,
-  .footer__social {
-    padding: 0;
+  .footer > * {
+    position: static;
   }
+}
 
-  .footer__social p {
+/* Match the original: banners fill their slots, two transparent logos sit on a dark plate */
+.badge--diploma1,
+.badge--diploma2,
+.badge--idea {
+  object-fit: fill;
+}
+
+.partners li:nth-child(7) img {
+  background: #222;
+}
+
+.press__site img {
+  padding: 6px;
+}
+
+/* Portrait photos must not stretch their frames */
+.slideshow__image,
+.press__main img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1000px) {
+  .flourish {
     margin: 0;
   }
 }

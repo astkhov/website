@@ -16,12 +16,6 @@ export interface Profile {
   headline: string
   tagline: string
   bio: string[]
-  /** Path to portrait photo in /public, e.g. '/portrait.jpg'. Empty string shows a placeholder. */
-  portrait: string
-  /** Path to the large hero photo in /public. Empty string shows a placeholder. */
-  hero: string
-  /** Award / rating badges in /public. Empty strings show placeholders. */
-  badges: string[]
   nav: NavItem[]
   email: string
   copyright: string
@@ -39,15 +33,12 @@ export const profile: Profile = {
     'Здесь расскажите о своём образовании и опыте работы.',
     'Здесь расскажите о подходе к проектированию интерьеров.',
   ],
-  portrait: '',
-  hero: '',
-  badges: ['', '', ''],
   nav: [
-    { label: 'Главная', href: 'https://www.elenaastakhova.com' },
-    { label: 'Портфолио', href: 'https://www.elenaastakhova.com/proekty' },
-    { label: 'Какой проект заказать дизайнеру?', href: 'https://www.elenaastakhova.com/kakoj-proekt-zakazat-dizajneru' },
-    { label: 'Пресса', href: 'https://www.elenaastakhova.com/pressa' },
-    { label: 'Партнеры', href: 'https://www.elenaastakhova.com/partnery' },
+    { label: 'Главная', href: '#/' },
+    { label: 'Портфолио', href: '#/proekty' },
+    { label: 'Какой проект заказать дизайнеру?', href: '#/kakoj-proekt' },
+    { label: 'Пресса', href: '#/pressa' },
+    { label: 'Партнеры', href: '#/partnery' },
     { label: 'Контакты', href: 'https://www.elenaastakhova.com/contacts' },
   ],
   email: 'lenaasta@mail.ru',
@@ -60,3 +51,35 @@ export const profile: Profile = {
     { label: 'Telegram', href: 'https://t.me/lenaasta' },
   ],
 }
+
+export interface ProjectDoc {
+  label: string
+  /** File name inside /public/docs */
+  file: string
+}
+
+export interface ProjectType {
+  id: string
+  title: string
+  color: string
+  docs: ProjectDoc[]
+}
+
+export const projectTypes: ProjectType[] = [
+  {
+    id: '1',
+    title: 'ПОЛНЫЙ ДИЗАЙН-ПРОЕКТ',
+    color: '#c9cee8',
+    docs: [
+      { label: 'Визуализации', file: 'full-visualizations.pdf' },
+      { label: 'Рабочие чертежы', file: 'full-drawings.pdf' },
+    ],
+  },
+  { id: '2', title: 'АРХИТЕКТУРНЫЙ ДИЗАЙН-ПРОЕКТ', color: '#a5adce', docs: [{ label: 'Союзный чертежи', file: 'architectural.pdf' }] },
+  { id: '3', title: 'МИНИ ДИЗАЙН-ПРОЕКТ', color: '#6e7cb6', docs: [{ label: 'Мини-проект', file: 'mini.pdf' }] },
+  { id: '4', title: 'ПРОЕКТ ДОМА, КОТТЕДЖА, ДАЧИ', color: '#48537a', docs: [{ label: 'Концептуальный проект дачи', file: 'house.pdf' }] },
+  { id: '5', title: 'ПЛАНИРОВОЧНОЕ РЕШЕНИЕ', color: '#25293d', docs: [{ label: 'Планировочное решение', file: 'layout.pdf' }] },
+]
+
+export const italonUrl =
+  'https://www.italonceramica.ru/ru/realizovannye-proekty/velnes/medicinskij-centr-marina-v-sankt-peterburge/'

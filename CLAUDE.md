@@ -18,11 +18,13 @@ There is no linter configured.
 
 ## Architecture
 
-- `src/content.ts` — the single source of truth for page content (`profile`: name, subtitle, headline, tagline, bio paragraphs, image paths, menu items, email, copyright, social links). Edit this file to change what the page shows rather than editing JSX.
-- `src/App.tsx` — renders the page from `profile`. Images with an empty path render as striped placeholders (`Photo` component); put real files in `public/` and set `portrait`, `hero`, `badges` in `content.ts`.
-- `src/styles.css` — all styling. Desktop layout is a fixed grid (230px white margin, 643px dark panel with absolutely positioned children, hero photo filling the rest, 688px tall); below 1000px it stacks into one column. Fonts (Forum, Jura, Hind) come from Google Fonts via `@import`.
+- Hash routing in `src/App.tsx` (`#/`, `#/proekty`, `#/kakoj-proekt`, `#/kakoj-proekt/1..5`, `#/pressa`, `#/partnery`), so deep links work on GitHub Pages. Pages are in `src/pages/`; `Sidebar.tsx` and `Footer.tsx` are shared. The contacts menu item still links to the original site.
+- `src/content.ts` — text, menu, social links, project types and their PDF file names.
+- `src/media.ts` — image paths (under `public/img/`) for home, portfolio, press and partners. Use `asset()` from `src/asset.ts` for any file in `public/` so the deploy base path is respected.
+- `public/img/` holds web-sized copies, `public/docs/` the PDFs. Full-size source photos are in `originals/` (git-ignored).
+- `src/styles.css` — all styling; desktop is a centred 980px frame with full-bleed backgrounds matching elenaastakhova.com, below 1000px it stacks.
+- Long descriptive texts (home bio, project descriptions) are not filled in.
 - Two tsconfigs are referenced from `tsconfig.json`: `tsconfig.app.json` (strict, `src/`) and `tsconfig.node.json` (`vite.config.ts`).
-- Menu and social links point to the real pages on elenaastakhova.com and the real social profiles (social links open in a new tab); the original site's other pages are not implemented here.
 
 ## Tests
 
