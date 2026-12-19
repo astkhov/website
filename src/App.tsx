@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { Footer } from './Footer'
 import { Sidebar } from './Sidebar'
-import { projectTypes } from './content'
+import { pageTitle, projectTypes } from './content'
 import { Contacts } from './pages/Contacts'
 import { Home } from './pages/Home'
 import { Partners } from './pages/Partners'
@@ -39,6 +39,10 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [route])
+
+  useEffect(() => {
+    document.title = pageTitle(route)
   }, [route])
 
   return (

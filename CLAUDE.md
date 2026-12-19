@@ -21,6 +21,7 @@ There is no linter configured.
 - Hash routing in `src/App.tsx` (`#/`, `#/proekty`, `#/kakoj-proekt`, `#/kakoj-proekt/1..5`, `#/pressa`, `#/partnery`), so deep links work on GitHub Pages. Pages are in `src/pages/`; `Sidebar.tsx` and `Footer.tsx` are shared.
 - `src/texts.ts` — long texts (home bio, project descriptions, contacts intro) copied from the original site. `ProjectText.tsx` renders them.
 - The contacts form has no backend: submitting opens the visitor's mail app (`mailto:`).
+- `Lightbox.tsx` is the full-screen viewer on the press page; tab titles come from `pageTitle()` in `content.ts`.
 - `неиспользуемые/` holds files from the site export that the site does not use (git-ignored).
 - `src/content.ts` — text, menu, social links, project types and their PDF file names.
 - `src/media.ts` — image paths (under `public/img/`) for home, portfolio, press and partners. Use `asset()` from `src/asset.ts` for any file in `public/` so the deploy base path is respected.

@@ -103,3 +103,23 @@ test('texts do not overlap other blocks on desktop', async ({ page, isMobile }) 
     expect(back.y + back.height).toBeLessThanOrEqual((await box('footer')).y)
   }
 })
+
+test('a press spread opens full screen, can be browsed and closed', async ({ page }) => {
+  await page.goto('/#/pressa')
+  await page.getByRole('button', { name: 'Увеличить' }).click()
+  const viewer = page.getByRole('dialog', { name: 'Просмотр' })
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', 'Публикация 1 из 4')
+  await viewer.getByRole('button', { name: 'Вперед' }).click()
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', 'Публикация 2 из 4')
+  await page.keyboard.press('Escape')
+  await expect(viewer).toHaveCount(0)
+})
+
+test('tab titles follow the page', async ({ page }) => {
+  await page.goto('/#/kakoj-proekt')
+  await expect(page).toHaveTitle('Какой проект заказать дизайнеру? | astakhova')
+  await page.goto('/#/kakoj-proekt/3')
+  await expect(page).toHaveTitle('3 | astakhova')
+  await page.goto('/#/pressa')
+  await expect(page).toHaveTitle('Дизайнер интерьера | Санкт-Петербург | Астахова Елена')
+})

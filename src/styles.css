@@ -3,7 +3,7 @@
 :root {
   --panel: #242424;
   --text: #8b8b8b;
-  --accent: #e6c93a;
+  --accent: #ffe30f;
   --white: #fff;
   --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --font-head: 'Forum', Georgia, serif;
@@ -18,6 +18,8 @@ body {
   background: #fff;
   font-family: var(--font-body);
   font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -116,7 +118,7 @@ a {
   left: 0;
   width: 206px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .menu li {
@@ -255,16 +257,6 @@ a {
   object-fit: contain;
 }
 
-.press__main figcaption {
-  position: absolute;
-  bottom: 135px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--white);
-  font-size: 22px;
-  text-shadow: 0 0 6px #000;
-}
 
 .press__thumbs {
   position: absolute;
@@ -316,6 +308,57 @@ a {
   background: #222;
 }
 
+.press__main button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 50px 90px;
+  border: 0;
+  background: rgb(0 0 0 / 90%);
+}
+
+.lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font-size: 48px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox .lightbox__close { top: 30px; right: 30px; }
+.lightbox .lightbox__prev { top: calc(50% - 30px); left: 30px; }
+.lightbox .lightbox__next { top: calc(50% - 30px); right: 30px; }
+
+@media (max-width: 1000px) {
+  .lightbox {
+    padding: 60px 8px;
+  }
+
+  .lightbox .lightbox__prev { top: auto; bottom: 0; left: 30px; }
+  .lightbox .lightbox__next { top: auto; bottom: 0; right: 30px; }
+  .lightbox .lightbox__close { top: 0; right: 8px; }
+}
+
 /* ---------- Partners ---------- */
 .partners {
   position: absolute;
@@ -354,7 +397,7 @@ a {
   height: 136.6px;
   color: var(--white);
   font-size: 21px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .project {
@@ -484,9 +527,10 @@ a {
   min-width: 0;
   padding: 6px;
   border: 1px solid #222;
-  background: transparent;
+  background: var(--white);
+  color: #555;
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .contacts textarea {
@@ -500,7 +544,7 @@ a {
   width: 92px;
   height: 35px;
   border: 0;
-  background: #ffdf0f;
+  background: var(--accent);
   font: inherit;
   font-size: 17px;
   cursor: pointer;
@@ -631,11 +675,6 @@ a {
     max-width: 674px;
     height: auto;
     aspect-ratio: 674 / 416;
-  }
-
-  .press__main figcaption {
-    bottom: 30%;
-    font-size: 16px;
   }
 
   .press__thumbs {
