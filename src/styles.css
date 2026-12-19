@@ -53,6 +53,8 @@ a {
   display: grid;
   grid-template-columns: var(--gutter) 203px 440px 1fr;
   grid-template-rows: minmax(688px, auto);
+  background: var(--panel);
+  color: var(--white);
 }
 
 .sidebar {
@@ -68,25 +70,6 @@ a {
   grid-row: 1;
   position: relative;
   min-width: 0;
-}
-
-.stage--home,
-.stage--portfolio {
-  background: var(--panel);
-}
-
-.stage--press,
-.stage--partners {
-  background: linear-gradient(to right, var(--panel) calc(var(--gutter) + 203px), transparent 0);
-}
-
-.stage--contacts {
-  background: linear-gradient(to right, var(--panel) calc(var(--gutter) + 203px), transparent 0);
-}
-
-.stage--partners .content,
-.stage--contacts .content {
-  background: #a5c8ce;
 }
 
 .brand {
@@ -239,7 +222,6 @@ a {
   width: 140px;
   height: 26px;
   margin: 42px 0 0 318px;
-  color: #222;
 }
 
 .press__main {
@@ -276,7 +258,7 @@ a {
 }
 
 .press__thumbs button[aria-pressed='true'] {
-  border-color: #555;
+  border-color: var(--white);
 }
 
 .press__thumbs img {
@@ -407,7 +389,6 @@ a {
   max-width: 778px;
   padding: 72px 20px 8px;
   text-align: center;
-  color: #242424;
 }
 
 .project h2 {
@@ -419,7 +400,7 @@ a {
 .project h3 {
   margin: 16px 0 16px;
   font-size: 15px;
-  color: #23178f;
+  color: #aeb4ff;
 }
 
 .project__docs {
@@ -488,7 +469,6 @@ a {
   top: 218px;
   left: 88px;
   width: 650px;
-  color: #444;
 }
 
 .contacts__head {
@@ -507,7 +487,6 @@ a {
 
 .contacts__head a {
   font-weight: 500;
-  color: #222;
 }
 
 .contacts > p {
@@ -584,12 +563,8 @@ a {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .stage,
-  .stage--press,
-  .stage--partners,
-  .stage--contacts {
+  .stage {
     display: block;
-    background: none;
   }
 
   .sidebar,
@@ -599,16 +574,6 @@ a {
     align-items: center;
     gap: 24px;
     padding: 20px 16px 32px;
-  }
-
-  .stage--home .content,
-  .stage--portfolio .content {
-    background: var(--panel);
-  }
-
-  .stage--partners .content,
-  .stage--contacts .content {
-    background: #a5c8ce;
   }
 
   .brand,

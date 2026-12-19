@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio site of interior designer Elena Astakhova, a clone of https://www.elenaastakhova.com/. The original is the reference for look, texts and behaviour. Static React + Vite site without a backend; pages are hash routes (`src/App.tsx`), so deep links work on GitHub Pages.
+Portfolio site of interior designer Elena Astakhova, a clone of https://www.elenaastakhova.com/. The original is the reference for look, texts and behaviour, except for deliberate differences: every page has a dark background above a white footer, and the footer year is the current one. Static React + Vite site without a backend; pages are hash routes (`src/App.tsx`), so deep links work on GitHub Pages.
 
 ## Commands
 
