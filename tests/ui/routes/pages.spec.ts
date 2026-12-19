@@ -123,3 +123,18 @@ test('tab titles follow the page', async ({ page }) => {
   await page.goto('/#/pressa')
   await expect(page).toHaveTitle('Дизайнер интерьера | Санкт-Петербург | Астахова Елена')
 })
+
+test('every page has a dark full-width background down to the white footer', async ({ page }) => {
+  for (const hash of ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']) {
+    await page.goto(`/#/${hash}`)
+    const stage = page.locator('.stage')
+    await expect(stage, hash).toHaveCSS('background-color', 'rgb(36, 36, 36)')
+    await expect(page.locator('.content'), hash).toHaveCSS('background-color', /rgba\(0, 0, 0, 0\)|rgb\(36, 36, 36\)/)
+    await expect(page.locator('body'), hash).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.locator('footer'), hash).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    const box = (await stage.boundingBox())!
+    expect(box.x, hash).toBe(0)
+    expect(box.width, hash).toBeCloseTo(await page.evaluate(() => document.documentElement.clientWidth), 0)
+    expect((await page.locator('footer').boundingBox())!.y, hash).toBeCloseTo(box.y + box.height, 0)
+  }
+})
