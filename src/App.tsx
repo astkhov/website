@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { Footer } from './Footer'
 import { Sidebar } from './Sidebar'
 import { projectTypes } from './content'
+import { Contacts } from './pages/Contacts'
 import { Home } from './pages/Home'
 import { Partners } from './pages/Partners'
 import { Portfolio } from './pages/Portfolio'
@@ -25,6 +26,8 @@ function resolve(route: string) {
       return { name: 'press', active: route, content: <Press /> }
     case '#/partnery':
       return { name: 'partners', active: route, content: <Partners /> }
+    case '#/contacts':
+      return { name: 'contacts', active: route, content: <Contacts /> }
     default:
       return { name: 'home', active: '#/', content: <Home /> }
   }

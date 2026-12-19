@@ -13,7 +13,7 @@ test.describe('Main menu', () => {
     { label: 'Какой проект заказать дизайнеру?', href: '#/kakoj-proekt' },
     { label: 'Пресса', href: '#/pressa' },
     { label: 'Партнеры', href: '#/partnery' },
-    { label: 'Контакты', href: 'https://www.elenaastakhova.com/contacts' },
+    { label: 'Контакты', href: '#/contacts' },
   ]
 
   test('lists all items in order', async ({ page }) => {

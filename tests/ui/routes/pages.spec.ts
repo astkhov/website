@@ -62,3 +62,44 @@ test('project types lead to project pages with downloadable PDFs', async ({ page
   }
   expect(documents).toBe(6)
 })
+
+test('the menu never leaves for the original site', async ({ page }) => {
+  await page.goto('/')
+  const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
+  for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^#\//)
+})
+
+test('contacts page has the address and a form with required fields', async ({ page }) => {
+  await page.goto('/#/contacts')
+  await expect(page.locator('main').getByRole('link', { name: 'lenaasta@mail.ru' })).toHaveAttribute('href', 'mailto:lenaasta@mail.ru')
+  await expect(page.getByRole('textbox', { name: 'Имя' })).toHaveAttribute('required', '')
+  await expect(page.getByRole('textbox', { name: 'Email' })).toHaveAttribute('required', '')
+  await expect(page.getByRole('button', { name: 'Отправить' })).toBeVisible()
+})
+
+test('home and project pages show their texts', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.intro__story p')).not.toHaveCount(0)
+  for (const id of ['1', '2', '3', '4', '5']) {
+    await page.goto(`/#/kakoj-proekt/${id}`)
+    await expect(page.locator('.project__text p').first()).toBeVisible()
+  }
+})
+
+test('texts do not overlap other blocks on desktop', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'fixed desktop geometry')
+  await page.unrouteAll()
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!
+
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  const intro = await box('.intro')
+  expect(intro.y + intro.height).toBeLessThanOrEqual((await box('.badge--diploma1')).y)
+
+  for (const id of ['1', '2', '3', '4', '5']) {
+    await page.goto(`/#/kakoj-proekt/${id}`)
+    const back = await box('.project__back')
+    expect(back.y + back.height).toBeLessThanOrEqual((await box('footer')).y)
+  }
+})

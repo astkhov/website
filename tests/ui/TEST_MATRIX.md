@@ -1,11 +1,11 @@
 # Test Matrix
 
-Last run (`npx playwright test`, Chromium desktop + Pixel 7): 103 passed, 57 skipped (viewport-specific tests on mobile), 0 failed.
+Last run (`npx playwright test`, Chromium desktop + Pixel 7): 124 passed, 72 skipped (viewport-specific tests on mobile), 0 failed.
 
 | Area | Scenarios | Test File |
 |---|---|---|
 | Home | title, meta, heading, texts, console errors, favicon, unknown path | routes/home.spec.ts |
-| Pages | images load on home/portfolio/press/partners; slideshow arrows and frame size; press thumbnails; 6 PDFs served | routes/pages.spec.ts |
+| Pages | texts, contacts form, no overlaps; images load on home/portfolio/press/partners; slideshow arrows and frame size; press thumbnails; 6 PDFs served | routes/pages.spec.ts |
 | Menu, footer, layout | items and hrefs, active item, footer links, desktop geometry | components/site.spec.ts |
 | Responsive | 7 viewports: no horizontal overflow on home and subpages, links within viewport | responsive/responsive.spec.ts |
 

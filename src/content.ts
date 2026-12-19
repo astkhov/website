@@ -15,7 +15,6 @@ export interface Profile {
   subtitle: string
   headline: string
   tagline: string
-  bio: string[]
   nav: NavItem[]
   email: string
   copyright: string
@@ -28,18 +27,13 @@ export const profile: Profile = {
   subtitle: 'ARCHITECTURE & INTERIOR DESIGN',
   headline: 'Елена Астахова — Архитектор, Дизайнер интерьера.',
   tagline: 'Создаю интерьеры продуманные до мелочей.',
-  // Replace with your own text.
-  bio: [
-    'Здесь расскажите о своём образовании и опыте работы.',
-    'Здесь расскажите о подходе к проектированию интерьеров.',
-  ],
   nav: [
     { label: 'Главная', href: '#/' },
     { label: 'Портфолио', href: '#/proekty' },
     { label: 'Какой проект заказать дизайнеру?', href: '#/kakoj-proekt' },
     { label: 'Пресса', href: '#/pressa' },
     { label: 'Партнеры', href: '#/partnery' },
-    { label: 'Контакты', href: 'https://www.elenaastakhova.com/contacts' },
+    { label: 'Контакты', href: '#/contacts' },
   ],
   email: 'lenaasta@mail.ru',
   copyright: '© 2023  Елена Астахова',

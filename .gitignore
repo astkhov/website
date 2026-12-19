@@ -43,3 +43,6 @@ playwright-report/
 
 # Full-size source photos (web copies are in public/img)
 originals/
+
+# Files from the site export that the site does not use
+неиспользуемые/

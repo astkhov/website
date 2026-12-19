@@ -49,7 +49,7 @@ for (const vp of viewports) {
       await expect(email).toBeInViewport()
     })
 
-    for (const path of ['proekty', 'pressa', 'partnery', 'kakoj-proekt', 'kakoj-proekt/1']) {
+    for (const path of ['proekty', 'pressa', 'partnery', 'kakoj-proekt', 'kakoj-proekt/1', 'kakoj-proekt/4', 'contacts']) {
       test(`#/${path}: no horizontal overflow`, async ({ page }) => {
         await page.goto(`/#/${path}`)
         await expect(page.locator('main')).toBeVisible()
