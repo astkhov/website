@@ -11,5 +11,6 @@ The app is a single-page portfolio landing (interior designer): React 19 + Vite 
 | `/#/kakoj-proekt/1..5` | Project pages with 6 PDFs in total | Tested |
 | `/#/pressa` | 4 publication images, Italon link | Tested |
 | `/#/partnery` | 9 partner logos | Tested |
+| `/#/contacts` | Address and request form (`mailto:`) | Tested |
 
-Hash routing, no backend. The contacts menu item links to the original site.
+Hash routing, no backend.

@@ -18,12 +18,14 @@ There is no linter configured.
 
 ## Architecture
 
-- Hash routing in `src/App.tsx` (`#/`, `#/proekty`, `#/kakoj-proekt`, `#/kakoj-proekt/1..5`, `#/pressa`, `#/partnery`), so deep links work on GitHub Pages. Pages are in `src/pages/`; `Sidebar.tsx` and `Footer.tsx` are shared. The contacts menu item still links to the original site.
+- Hash routing in `src/App.tsx` (`#/`, `#/proekty`, `#/kakoj-proekt`, `#/kakoj-proekt/1..5`, `#/pressa`, `#/partnery`), so deep links work on GitHub Pages. Pages are in `src/pages/`; `Sidebar.tsx` and `Footer.tsx` are shared.
+- `src/texts.ts` — long texts (home bio, project descriptions, contacts intro) copied from the original site. `ProjectText.tsx` renders them.
+- The contacts form has no backend: submitting opens the visitor's mail app (`mailto:`).
+- `неиспользуемые/` holds files from the site export that the site does not use (git-ignored).
 - `src/content.ts` — text, menu, social links, project types and their PDF file names.
 - `src/media.ts` — image paths (under `public/img/`) for home, portfolio, press and partners. Use `asset()` from `src/asset.ts` for any file in `public/` so the deploy base path is respected.
 - `public/img/` holds web-sized copies, `public/docs/` the PDFs. Full-size source photos are in `originals/` (git-ignored).
 - `src/styles.css` — all styling; desktop is a centred 980px frame with full-bleed backgrounds matching elenaastakhova.com, below 1000px it stacks.
-- Long descriptive texts (home bio, project descriptions) are not filled in.
 - Two tsconfigs are referenced from `tsconfig.json`: `tsconfig.app.json` (strict, `src/`) and `tsconfig.node.json` (`vite.config.ts`).
 
 ## Tests

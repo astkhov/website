@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Forum&family=Jura&family=Hind&family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=Jura&family=Barlow:wght@300;500;700&family=Lobster&display=swap');
 
 :root {
   --panel: #242424;
   --text: #8b8b8b;
   --accent: #e6c93a;
   --white: #fff;
-  --font-body: 'Hind', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --font-head: 'Forum', Georgia, serif;
 }
 
@@ -50,7 +50,7 @@ a {
 .stage {
   display: grid;
   grid-template-columns: var(--gutter) 203px 440px 1fr;
-  grid-template-rows: 688px;
+  grid-template-rows: minmax(688px, auto);
 }
 
 .sidebar {
@@ -78,7 +78,12 @@ a {
   background: linear-gradient(to right, var(--panel) calc(var(--gutter) + 203px), transparent 0);
 }
 
-.stage--partners .content {
+.stage--contacts {
+  background: linear-gradient(to right, var(--panel) calc(var(--gutter) + 203px), transparent 0);
+}
+
+.stage--partners .content,
+.stage--contacts .content {
   background: #a5c8ce;
 }
 
@@ -130,7 +135,7 @@ a {
   top: 231px;
   left: 3px;
   width: 303px;
-  font-size: 14px;
+  font-size: 13.4px;
   line-height: 17px;
   color: var(--white);
 }
@@ -139,8 +144,16 @@ a {
   margin-top: 17px;
 }
 
-.intro__bio {
+.intro p.indent {
   text-indent: 20px;
+}
+
+.intro .intro__story {
+  margin-top: 17px;
+}
+
+.intro .intro__story p {
+  margin: 0;
 }
 
 .portrait {
@@ -349,7 +362,7 @@ a {
   flex-direction: column;
   align-items: center;
   max-width: 778px;
-  padding: 72px 20px 24px;
+  padding: 72px 20px 8px;
   text-align: center;
   color: #242424;
 }
@@ -361,7 +374,7 @@ a {
 }
 
 .project h3 {
-  margin: 140px 0 24px;
+  margin: 16px 0 16px;
   font-size: 15px;
   color: #23178f;
 }
@@ -397,6 +410,100 @@ a {
   border: 2px solid #d3d6da;
   border-radius: 20px;
   font-size: 14px;
+}
+
+.project__text {
+  align-self: stretch;
+  margin-top: 46px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.project__text p.indent {
+  text-indent: 22px;
+}
+
+.project__text h4 {
+  margin: 8px 0 22px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.project__text h4 + ul {
+  margin-top: -6px;
+}
+
+.project__text ul {
+  padding-left: 25px;
+  list-style: disc;
+}
+
+/* ---------- Contacts ---------- */
+.contacts {
+  position: absolute;
+  top: 218px;
+  left: 88px;
+  width: 650px;
+  color: #444;
+}
+
+.contacts__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 80px 0 47px;
+  font-size: 34px;
+  line-height: 46px;
+}
+
+.contacts__head h2 {
+  font-size: inherit;
+  font-weight: 300;
+}
+
+.contacts__head a {
+  font-weight: 500;
+  color: #222;
+}
+
+.contacts > p {
+  margin: 66px 0 40px;
+  font-size: 16px;
+}
+
+.contacts form {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 5px 3px;
+}
+
+.contacts input,
+.contacts textarea {
+  grid-column: 1;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #222;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+}
+
+.contacts textarea {
+  grid-area: 1 / -2 / span 3 / -1;
+  resize: none;
+}
+
+.contacts button {
+  grid-column: -2;
+  justify-self: end;
+  width: 92px;
+  height: 35px;
+  border: 0;
+  background: #ffdf0f;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
 }
 
 /* ---------- Footer ---------- */
@@ -435,7 +542,8 @@ a {
 @media (max-width: 1000px) {
   .stage,
   .stage--press,
-  .stage--partners {
+  .stage--partners,
+  .stage--contacts {
     display: block;
     background: none;
   }
@@ -454,7 +562,8 @@ a {
     background: var(--panel);
   }
 
-  .stage--partners .content {
+  .stage--partners .content,
+  .stage--contacts .content {
     background: #a5c8ce;
   }
 
@@ -573,6 +682,30 @@ a {
     margin: 0;
   }
 
+  .contacts {
+    position: static;
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .contacts__head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contacts form {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts textarea {
+    grid-area: auto;
+    min-height: 120px;
+  }
+
+  .contacts button {
+    grid-column: 1;
+  }
+
   .project__docs {
     gap: 24px;
   }
@@ -619,4 +752,13 @@ a {
   .flourish {
     margin: 0;
   }
+}
+
+/* A single example document is shown as an icon only, like the original */
+.project__docs li:only-child .project__label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
 }

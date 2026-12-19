@@ -1,6 +1,7 @@
 import { asset } from '../asset'
 import { profile } from '../content'
 import { homeImages } from '../media'
+import { bio } from '../texts'
 
 const badges = [
   { key: 'diploma1', src: homeImages.diploma1, label: 'Pinwin: финалист конкурса «Лучшее — детям»' },
@@ -11,17 +12,19 @@ const badges = [
 ]
 
 export function Home() {
-  const { headline, tagline, bio } = profile
+  const { headline, tagline } = profile
   return (
     <main className="content">
       <div className="intro">
         <p>{headline}</p>
         <p>{tagline}</p>
-        {bio.map((paragraph) => (
-          <p key={paragraph} className="intro__bio">
-            {paragraph}
-          </p>
-        ))}
+        <div className="intro__story">
+          {bio.map(({ text, indent }) => (
+            <p key={text} className={indent ? 'indent' : undefined}>
+              {text}
+            </p>
+          ))}
+        </div>
       </div>
       <img className="portrait" src={asset(homeImages.portrait)} alt={profile.name} />
       <div className="badges">
