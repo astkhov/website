@@ -1,7 +1,7 @@
 # Route Inventory
 
 Source: static inspection (`src/`, `index.html`, `vite.config.ts`).
-The app is a single-page portfolio landing (interior designer): React 19 + Vite 8, **no router, no backend, no auth, no forms**.
+The app is a portfolio site (interior designer): React 19 + Vite 8, hash routing, no backend, no auth; the one form opens the mail app (`mailto:`).
 
 | Route | Page | Test Status |
 |---|---|---|
@@ -12,5 +12,3 @@ The app is a single-page portfolio landing (interior designer): React 19 + Vite 
 | `/#/pressa` | 4 publication images, Italon link | Tested |
 | `/#/partnery` | 9 partner logos | Tested |
 | `/#/contacts` | Address and request form (`mailto:`) | Tested |
-
-Hash routing, no backend.
