@@ -34,9 +34,11 @@ test.describe('Main menu', () => {
 })
 
 test.describe('Footer', () => {
-  test('shows copyright and rights notice', async ({ page }) => {
+  test('shows copyright with the current year and the rights notice', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2031-06-15T12:00:00'))
+    await page.reload()
     const footer = page.locator('footer')
-    await expect(footer).toContainText('© 2026')
+    await expect(footer).toContainText('© 2031')
     await expect(footer).toContainText('Елена Астахова')
     await expect(footer).toContainText('ВСЕ ПРАВА ЗАЩИЩЕНЫ')
   })
