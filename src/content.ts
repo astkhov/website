@@ -36,7 +36,7 @@ export const profile: Profile = {
     { label: 'Контакты', href: '#/contacts' },
   ],
   email: 'lenaasta@mail.ru',
-  copyright: '© 2023  Елена Астахова',
+  copyright: '© 2026  Елена Астахова',
   rights: 'ВСЕ ПРАВА ЗАЩИЩЕНЫ',
   socials: [
     { label: 'Houzz', href: 'https://www.houzz.ru/pro/lenaasta' },

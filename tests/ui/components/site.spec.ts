@@ -36,7 +36,7 @@ test.describe('Main menu', () => {
 test.describe('Footer', () => {
   test('shows copyright and rights notice', async ({ page }) => {
     const footer = page.locator('footer')
-    await expect(footer).toContainText('© 2023')
+    await expect(footer).toContainText('© 2026')
     await expect(footer).toContainText('Елена Астахова')
     await expect(footer).toContainText('ВСЕ ПРАВА ЗАЩИЩЕНЫ')
   })
