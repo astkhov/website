@@ -33,7 +33,7 @@ for (const vp of viewports) {
     })
 
     test('brand, menu, footer text and all links fit within the viewport width', async ({ page }) => {
-      const targets = [page.locator('.brand'), page.locator('.menu'), page.locator('.footer__legal'), ...(await page.getByRole('link').all())]
+      const targets = [page.locator('.brand'), page.locator('.menu'), page.locator('.footer__legal'), page.locator('.hero'), ...(await page.getByRole('link').all())]
       for (const el of targets) {
         const box = await el.boundingBox()
         expect(box).not.toBeNull()
@@ -48,5 +48,19 @@ for (const vp of viewports) {
       await email.scrollIntoViewIfNeeded()
       await expect(email).toBeInViewport()
     })
+
+    for (const path of ['proekty', 'pressa', 'partnery', 'kakoj-proekt', 'kakoj-proekt/1']) {
+      test(`#/${path}: no horizontal overflow`, async ({ page }) => {
+        await page.goto(`/#/${path}`)
+        await expect(page.locator('main')).toBeVisible()
+        const overflow = await page.evaluate(() =>
+          [...document.querySelectorAll('main *, footer *')].filter((el) => {
+            const r = el.getBoundingClientRect()
+            return r.width > 0 && (r.right > document.documentElement.clientWidth + 1 || r.left < -1)
+          }).length,
+        )
+        expect(overflow).toBe(0)
+      })
+    }
   })
 }

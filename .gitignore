@@ -40,3 +40,6 @@ dist/
 ### Playwright ###
 test-results/
 playwright-report/
+
+# Full-size source photos (web copies are in public/img)
+originals/

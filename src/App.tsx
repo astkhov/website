@@ -1,78 +1,50 @@
-import { profile } from './content'
+import { useEffect, useSyncExternalStore } from 'react'
+import { Footer } from './Footer'
+import { Sidebar } from './Sidebar'
+import { projectTypes } from './content'
+import { Home } from './pages/Home'
+import { Partners } from './pages/Partners'
+import { Portfolio } from './pages/Portfolio'
+import { Press } from './pages/Press'
+import { ProjectPage, ProjectTypes } from './pages/Projects'
 
-function Photo({ src, className, label }: { src: string; className: string; label: string }) {
-  return src ? (
-    <img className={className} src={src} alt={label} />
-  ) : (
-    <div className={`${className} placeholder`} role="img" aria-label={label} />
-  )
+const subscribe = (onChange: () => void) => {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+function resolve(route: string) {
+  const project = projectTypes.find((p) => route === `#/kakoj-proekt/${p.id}`)
+  if (project) return { name: 'project', active: '#/kakoj-proekt', content: <ProjectPage project={project} /> }
+  switch (route) {
+    case '#/proekty':
+      return { name: 'portfolio', active: route, content: <Portfolio /> }
+    case '#/kakoj-proekt':
+      return { name: 'types', active: route, content: <ProjectTypes /> }
+    case '#/pressa':
+      return { name: 'press', active: route, content: <Press /> }
+    case '#/partnery':
+      return { name: 'partners', active: route, content: <Partners /> }
+    default:
+      return { name: 'home', active: '#/', content: <Home /> }
+  }
 }
 
 export default function App() {
-  const { name, subtitle, headline, tagline, bio, portrait, hero, badges, nav, email, copyright, rights, socials } =
-    profile
+  const route = useSyncExternalStore(subscribe, () => window.location.hash)
+  const { name, active, content } = resolve(route)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [route])
 
   return (
-    <div className="site" id="home">
-      <div className="stage">
-        <section className="panel">
-          <header className="brand">
-            <h1 className="brand__name">{name}</h1>
-            <p className="brand__subtitle">{subtitle}</p>
-          </header>
-
-          <nav className="menu" aria-label="Main">
-            <ul>
-              {nav.map(({ label, href }, i) => (
-                <li key={label}>
-                  <a href={href} className={i === 0 ? 'active' : undefined}>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="intro">
-            <p>{headline}</p>
-            <p>{tagline}</p>
-            {bio.map((paragraph) => (
-              <p key={paragraph} className="intro__bio">
-                {paragraph}
-              </p>
-            ))}
-            <div className="badges">
-              {badges.slice(0, 3).map((src, i) => (
-                <Photo key={i} src={src} className="badge" label={`Badge ${i + 1}`} />
-              ))}
-            </div>
-          </div>
-
-          <Photo src={portrait} className="portrait" label={name} />
-        </section>
-
-        <Photo src={hero} className="hero" label="Interior" />
+    <div className="site">
+      <div className={`stage stage--${name}`}>
+        <Sidebar active={active} />
+        {content}
       </div>
-
-      <footer className="footer">
-        <div className="footer__legal">
-          <p>{copyright}</p>
-          <p>{rights}</p>
-        </div>
-        <a className="footer__mail" href={`mailto:${email}`}>
-          {email}
-        </a>
-        <div className="footer__social">
-          <p>Соцсети</p>
-          <ul>
-            {socials.map(({ label, href }) => (
-              <li key={label}>
-                <a href={href} aria-label={label} className="social" target="_blank" rel="noreferrer" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
