@@ -77,3 +77,10 @@ export const projectTypes: ProjectType[] = [
 
 export const italonUrl =
   'https://www.italonceramica.ru/ru/realizovannye-proekty/velnes/medicinskij-centr-marina-v-sankt-peterburge/'
+
+/** Browser tab titles, the same as on the original site. */
+export function pageTitle(route: string) {
+  if (route === '#/kakoj-proekt') return 'Какой проект заказать дизайнеру? | astakhova'
+  const project = projectTypes.find((p) => route === `#/kakoj-proekt/${p.id}`)
+  return project ? `${project.id} | astakhova` : 'Дизайнер интерьера | Санкт-Петербург | Астахова Елена'
+}

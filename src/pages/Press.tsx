@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Lightbox } from '../Lightbox'
 import { asset } from '../asset'
 import { italonUrl } from '../content'
 import { italonLogo, press } from '../media'
@@ -16,6 +17,8 @@ const Flourish = () => (
 
 export function Press() {
   const [index, setIndex] = useState(0)
+  const [zoomed, setZoomed] = useState(false)
+  const alt = `Публикация ${index + 1} из ${press.length}`
   return (
     <main className="content">
       <Flourish />
@@ -29,9 +32,18 @@ export function Press() {
         ))}
       </ul>
       <figure className="press__main">
-        <img src={asset(press[index])} alt={`Публикация ${index + 1} из ${press.length}`} />
-        <figcaption>ПЯТОЕ ИЗМЕРЕНИЕ</figcaption>
+        <button type="button" aria-label="Увеличить" onClick={() => setZoomed(true)}>
+          <img src={asset(press[index])} alt={alt} />
+        </button>
       </figure>
+      {zoomed && (
+        <Lightbox
+          src={asset(press[index])}
+          alt={alt}
+          onStep={(step) => setIndex((i) => (i + step + press.length) % press.length)}
+          onClose={() => setZoomed(false)}
+        />
+      )}
       <Flourish />
       <div className="press__site">
         <a href={italonUrl} target="_blank" rel="noreferrer">
