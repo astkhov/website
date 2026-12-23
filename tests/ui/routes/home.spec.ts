@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { stubFonts, trackErrors } from '../helpers/console'
 
 test.beforeEach(async ({ page }) => {
@@ -29,14 +29,113 @@ test.describe('Home page (/)', () => {
     expect(errors).toEqual([])
   })
 
-  test('favicon is served', async ({ request }) => {
-    const res = await request.get('/favicon.svg')
-    expect(res.ok()).toBe(true)
-    expect(res.headers()['content-type']).toContain('svg')
+  test('tab icon is the black EA monogram in SVG and PNG, all files served', async ({ page, request }) => {
+    await page.goto('/')
+    const icons = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) =>
+      links.map((l) => ({ rel: l.getAttribute('rel'), type: l.getAttribute('type'), sizes: l.getAttribute('sizes'), href: (l as HTMLLinkElement).href })),
+    )
+    expect(icons.map((i) => i.type ?? i.rel)).toEqual(['image/svg+xml', 'image/png', 'apple-touch-icon'])
+    for (const icon of icons) {
+      const res = await request.get(icon.href)
+      expect(res.ok(), icon.href).toBe(true)
+      expect(res.headers()['content-type'], icon.href).toContain(icon.type === 'image/svg+xml' ? 'svg' : 'png')
+    }
+    const svg = await (await request.get(icons[0].href)).text()
+    expect(svg).toContain('fill="#000"')
+    expect(svg).toContain('fill="#fff"')
+    expect(svg).not.toContain('<text')
+    expect(svg).not.toContain('YN')
   })
 
   test('unknown route falls back to the home page (no router, no 404 page)', async ({ page }) => {
     await page.goto('/does-not-exist')
     await expect(page.getByRole('heading', { level: 1, name: 'ELENA ASTAKHOVA' })).toBeVisible()
+  })
+})
+
+test.describe('Home page: the text about the designer slides in', () => {
+  const animations = (page: Page) => page.locator('.intro').evaluate((el) => el.getAnimations().length)
+
+  test('starts hidden and 60px to the right, then settles with a slow finish', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the animation is off on narrow screens')
+    await page.goto('/')
+    const run = await page.locator('.intro').evaluate((el) => {
+      const [animation] = el.getAnimations()
+      const state = () => ({ opacity: getComputedStyle(el).opacity, translate: getComputedStyle(el).translate })
+      animation.pause()
+      animation.currentTime = 0
+      const start = state()
+      animation.currentTime = 2000
+      const effect = animation.effect as KeyframeEffect
+      return { timing: effect.getComputedTiming(), easing: effect.getKeyframes()[0].easing, start, end: state() }
+    })
+    expect(run.timing).toMatchObject({ delay: 300, duration: 1700 })
+    expect(run.easing).toBe('ease-in-out')
+    expect(run.start).toEqual({ opacity: '0', translate: '60px' })
+    expect(run.end).toEqual({ opacity: '1', translate: 'none' })
+  })
+
+  test('plays again every time the home page is opened', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the animation is off on narrow screens')
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Партнеры' }).click()
+    await page.getByRole('link', { name: 'Главная' }).click()
+    await expect(page.locator('.intro')).toBeVisible()
+    expect(await animations(page)).toBe(1)
+    expect(await page.locator('.intro').evaluate((el) => Number(el.getAnimations()[0].currentTime))).toBeLessThan(1500)
+  })
+
+  test('is off with the reduced motion setting', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toHaveCSS('opacity', '1')
+    expect(await animations(page)).toBe(0)
+  })
+
+  test('is off on a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toHaveCSS('opacity', '1')
+    expect(await animations(page)).toBe(0)
+  })
+})
+
+test.describe('Home page: a dark strip shades the edge of the big photo', () => {
+  const strip = (page: Page) =>
+    page.locator('.hero').evaluate((el) => {
+      const style = getComputedStyle(el, '::after')
+      const box = el.getBoundingClientRect()
+      return {
+        color: style.backgroundColor,
+        width: style.width,
+        height: style.height,
+        left: style.left,
+        top: style.top,
+        heroWidth: `${box.width}px`,
+        heroHeight: `${box.height}px`,
+      }
+    })
+
+  test('is a vertical strip along the left edge on desktop', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'fixed desktop geometry')
+    await page.goto('/')
+    const s = await strip(page)
+    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', width: '28px', top: '0px' })
+    expect(s.height).toBe(s.heroHeight)
+    // the portrait stays clear of the strip
+    const portrait = (await page.locator('.portrait').boundingBox())!
+    const hero = (await page.locator('.hero').boundingBox())!
+    expect(portrait.x + portrait.width).toBeLessThanOrEqual(hero.x + parseFloat(s.left))
+  })
+
+  test('is a 13px band along the top edge when the page is one column', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 })
+    await page.goto('/')
+    const s = await strip(page)
+    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', height: '13px', left: '0px', top: '0px' })
+    expect(s.width).toBe(s.heroWidth)
+    const box = (await page.locator('.hero').boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(800)
   })
 })

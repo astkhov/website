@@ -32,7 +32,9 @@ export function Home() {
           <img key={key} className={`badge badge--${key}`} src={asset(src)} alt={label} />
         ))}
       </div>
-      <img className="hero" src={asset(homeImages.hero)} alt="Интерьер гостиной" />
+      <div className="hero">
+        <img src={asset(homeImages.hero)} alt="Интерьер гостиной" />
+      </div>
     </main>
   )
 }
