@@ -87,3 +87,39 @@ test.describe('Home page: the text about the designer slides in', () => {
     expect(await animations(page)).toBe(0)
   })
 })
+
+test.describe('Home page: a dark strip shades the edge of the big photo', () => {
+  const strip = (page: Page) =>
+    page.locator('.hero').evaluate((el) => {
+      const style = getComputedStyle(el, '::after')
+      const box = el.getBoundingClientRect()
+      return {
+        color: style.backgroundColor,
+        width: style.width,
+        height: style.height,
+        left: style.left,
+        top: style.top,
+        heroWidth: `${box.width}px`,
+        heroHeight: `${box.height}px`,
+      }
+    })
+
+  test('is a vertical strip along the left edge on desktop', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'fixed desktop geometry')
+    await page.goto('/')
+    const s = await strip(page)
+    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', width: '32px', left: '-4px', top: '0px' })
+    expect(s.height).toBe(s.heroHeight)
+  })
+
+  test('is a 13px band along the top edge when the page is one column', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 })
+    await page.goto('/')
+    const s = await strip(page)
+    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', height: '13px', left: '0px', top: '0px' })
+    expect(s.width).toBe(s.heroWidth)
+    const box = (await page.locator('.hero').boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(800)
+  })
+})
