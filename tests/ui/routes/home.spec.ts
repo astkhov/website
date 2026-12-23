@@ -29,10 +29,22 @@ test.describe('Home page (/)', () => {
     expect(errors).toEqual([])
   })
 
-  test('favicon is served', async ({ request }) => {
-    const res = await request.get('/favicon.svg')
-    expect(res.ok()).toBe(true)
-    expect(res.headers()['content-type']).toContain('svg')
+  test('tab icon is the black EA monogram in SVG and PNG, all files served', async ({ page, request }) => {
+    await page.goto('/')
+    const icons = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) =>
+      links.map((l) => ({ rel: l.getAttribute('rel'), type: l.getAttribute('type'), sizes: l.getAttribute('sizes'), href: (l as HTMLLinkElement).href })),
+    )
+    expect(icons.map((i) => i.type ?? i.rel)).toEqual(['image/svg+xml', 'image/png', 'apple-touch-icon'])
+    for (const icon of icons) {
+      const res = await request.get(icon.href)
+      expect(res.ok(), icon.href).toBe(true)
+      expect(res.headers()['content-type'], icon.href).toContain(icon.type === 'image/svg+xml' ? 'svg' : 'png')
+    }
+    const svg = await (await request.get(icons[0].href)).text()
+    expect(svg).toContain('fill="#000"')
+    expect(svg).toContain('fill="#fff"')
+    expect(svg).not.toContain('<text')
+    expect(svg).not.toContain('YN')
   })
 
   test('unknown route falls back to the home page (no router, no 404 page)', async ({ page }) => {
