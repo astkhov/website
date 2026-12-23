@@ -22,7 +22,7 @@ A change to content or UI includes, in the same change, the specs in `tests/ui/`
 ## Folders outside git
 
 - `originals/`: the only copy of the full-size photos (`public/img/` holds web-sized versions). Keep it; `git clean -X` would delete it.
-- `неиспользуемые/`: files from the original site export that the site does not use.
+- `unused/`: files from the original site export that the site does not use.
 
 ## Deploy
 

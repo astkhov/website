@@ -45,4 +45,4 @@ playwright-report/
 originals/
 
 # Files from the site export that the site does not use
-неиспользуемые/
+unused/
