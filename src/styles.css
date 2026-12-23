@@ -211,8 +211,8 @@ a {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -4px;
-  width: 32px;
+  left: 0;
+  width: 28px;
   background: rgb(36 36 36 / 78%);
 }
 

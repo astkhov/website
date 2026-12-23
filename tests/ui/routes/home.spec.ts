@@ -108,8 +108,12 @@ test.describe('Home page: a dark strip shades the edge of the big photo', () => 
     test.skip(isMobile, 'fixed desktop geometry')
     await page.goto('/')
     const s = await strip(page)
-    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', width: '32px', left: '-4px', top: '0px' })
+    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', width: '28px', top: '0px' })
     expect(s.height).toBe(s.heroHeight)
+    // the portrait stays clear of the strip
+    const portrait = (await page.locator('.portrait').boundingBox())!
+    const hero = (await page.locator('.hero').boundingBox())!
+    expect(portrait.x + portrait.width).toBeLessThanOrEqual(hero.x + parseFloat(s.left))
   })
 
   test('is a 13px band along the top edge when the page is one column', async ({ page }) => {
