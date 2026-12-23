@@ -2,4 +2,4 @@
 
 Run `npx playwright test` (HTML report: `npx playwright show-report`). Coverage is listed in `TEST_MATRIX.md`, routes in `ROUTE_INVENTORY.md`.
 
-Latest run: 202 executions, 130 passed, 72 skipped, 0 failed. Google Fonts is stubbed; external links are not followed.
+Latest run: 210 executions, 136 passed, 74 skipped, 0 failed. Google Fonts is stubbed; external links are not followed.

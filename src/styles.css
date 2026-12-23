@@ -125,6 +125,20 @@ a {
   color: var(--white);
 }
 
+/* The text slides in from the right on desktop, as on the original site */
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: intro-in 1.7s ease-in-out 0.3s backwards;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    translate: 60px;
+  }
+}
+
 .intro p + p {
   margin-top: 17px;
 }
