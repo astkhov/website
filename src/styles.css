@@ -671,6 +671,11 @@ a {
     gap: 8px;
   }
 
+  /* the two Houzz badges form their own centred row under the Idea badge */
+  .badge--idea {
+    margin-inline: calc(50% - 113.5px);
+  }
+
   .hero {
     position: relative;
     top: 0;
@@ -680,11 +685,7 @@ a {
   }
 
   .hero::after {
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: auto;
-    height: 13px;
+    display: none;
   }
 
   .slideshow {
