@@ -158,10 +158,10 @@ test.describe('Text and portrait side by side when the page is one column', () =
     expect(g.portrait.top).toBeCloseTo(g.intro.top, 0)
     expect(g.portrait.height).toBeCloseTo(g.intro.height, 0)
     expect(g.portrait.width / g.about.width).toBeCloseTo(0.28, 1)
-    expect(g.font).toBeCloseTo(18, 0)
+    expect(g.font).toBeCloseTo(16.5, 1)
   })
 
-  test('tablet: the row is 600px wide, centred, text at most 20px', async ({ page }) => {
+  test('tablet: the row is 600px wide, centred, text at most 18px', async ({ page }) => {
     await stubFonts(page)
     await page.setViewportSize({ width: 900, height: 900 })
     await page.goto('/')
@@ -169,7 +169,7 @@ test.describe('Text and portrait side by side when the page is one column', () =
     const g = await geometry(page)
     expect(g.about.width).toBeCloseTo(600, 0)
     expect(g.about.left + g.about.width / 2).toBeCloseTo(450, 0)
-    expect(g.font).toBe(20)
+    expect(g.font).toBe(18)
     expect(g.intro.right).toBeLessThanOrEqual(g.portrait.left + 1)
   })
 })
