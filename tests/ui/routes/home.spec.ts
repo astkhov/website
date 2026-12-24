@@ -139,3 +139,37 @@ test.describe('Home page: a dark strip shades the edge of the big photo', () => 
     expect(box.x + box.width).toBeLessThanOrEqual(800)
   })
 })
+
+test.describe('Text and portrait side by side when the page is one column', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewport is set explicitly')
+  const geometry = (page: Page) =>
+    page.evaluate(() => {
+      const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect()
+      return { about: box('.about'), intro: box('.intro'), portrait: box('.portrait'), font: parseFloat(getComputedStyle(document.querySelector('.intro')!).fontSize) }
+    })
+
+  test('phone: text on the left (72%), portrait on the right (28%), same top and height', async ({ page }) => {
+    await stubFonts(page)
+    await page.setViewportSize({ width: 412, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toBeVisible()
+    const g = await geometry(page)
+    expect(g.intro.right).toBeLessThanOrEqual(g.portrait.left + 1)
+    expect(g.portrait.top).toBeCloseTo(g.intro.top, 0)
+    expect(g.portrait.height).toBeCloseTo(g.intro.height, 0)
+    expect(g.portrait.width / g.about.width).toBeCloseTo(0.28, 1)
+    expect(g.font).toBeCloseTo(18, 0)
+  })
+
+  test('tablet: the row is 600px wide, centred, text at most 20px', async ({ page }) => {
+    await stubFonts(page)
+    await page.setViewportSize({ width: 900, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toBeVisible()
+    const g = await geometry(page)
+    expect(g.about.width).toBeCloseTo(600, 0)
+    expect(g.about.left + g.about.width / 2).toBeCloseTo(450, 0)
+    expect(g.font).toBe(20)
+    expect(g.intro.right).toBeLessThanOrEqual(g.portrait.left + 1)
+  })
+})

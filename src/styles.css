@@ -125,6 +125,11 @@ a {
   color: var(--white);
 }
 
+/* On desktop the wrapper is transparent: intro and portrait are placed absolutely */
+.about {
+  display: contents;
+}
+
 /* The text slides in from the right on desktop, as on the original site */
 @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
   .intro {
@@ -624,10 +629,28 @@ a {
   }
 
   .brand,
-  .menu,
-  .intro {
+  .menu {
     width: 100%;
     max-width: 420px;
+  }
+
+  /* text left (72%), portrait right (28%), as on the original's phone layout */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .intro {
+    width: auto;
+    font-size: clamp(13px, 4.375vw, 20px);
+    line-height: 1.25;
+  }
+
+  .intro p + p,
+  .intro .intro__story {
+    margin-top: 1.25em;
   }
 
   .menu li {
@@ -636,8 +659,9 @@ a {
   }
 
   .portrait {
-    width: 190px;
-    height: 430px;
+    width: 100%;
+    height: 0;
+    min-height: 100%;
   }
 
   .badges {

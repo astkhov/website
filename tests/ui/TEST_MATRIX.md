@@ -1,6 +1,6 @@
 # Test Matrix
 
-Last run (`npx playwright test`, Chromium desktop + Pixel 7): 150 passed, 76 skipped (viewport-specific tests on mobile), 0 failed.
+Last run (`npx playwright test`, Chromium desktop + Pixel 7): 152 passed, 78 skipped (viewport-specific tests on mobile), 0 failed.
 
 | Area | Scenarios | Test File |
 |---|---|---|
