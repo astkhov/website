@@ -128,14 +128,71 @@ test.describe('Home page: a dark strip shades the edge of the big photo', () => 
     expect(portrait.x + portrait.width).toBeLessThanOrEqual(hero.x + parseFloat(s.left))
   })
 
-  test('is a 13px band along the top edge when the page is one column', async ({ page }) => {
+  test('is not shown when the page is one column', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 900 })
     await page.goto('/')
-    const s = await strip(page)
-    expect(s).toMatchObject({ color: 'rgba(36, 36, 36, 0.78)', height: '13px', left: '0px', top: '0px' })
-    expect(s.width).toBe(s.heroWidth)
+    const display = await page.locator('.hero').evaluate((el) => getComputedStyle(el, '::after').display)
+    expect(display).toBe('none')
     const box = (await page.locator('.hero').boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(800)
   })
+})
+
+test.describe('Text and portrait side by side when the page is one column', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewport is set explicitly')
+  const geometry = (page: Page) =>
+    page.evaluate(() => {
+      const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect()
+      return { about: box('.about'), intro: box('.intro'), portrait: box('.portrait'), font: parseFloat(getComputedStyle(document.querySelector('.intro')!).fontSize) }
+    })
+
+  test('phone: text on the left (72%), portrait on the right (28%), same top and height', async ({ page }) => {
+    await stubFonts(page)
+    await page.setViewportSize({ width: 412, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toBeVisible()
+    const g = await geometry(page)
+    expect(g.intro.right).toBeLessThanOrEqual(g.portrait.left + 1)
+    expect(g.portrait.top).toBeCloseTo(g.intro.top, 0)
+    expect(g.portrait.height).toBeCloseTo(g.intro.height, 0)
+    expect(g.portrait.width / g.about.width).toBeCloseTo(0.28, 1)
+    expect(g.font).toBeCloseTo(16.5, 1)
+  })
+
+  test('tablet: the row is 600px wide, centred, text at most 18px', async ({ page }) => {
+    await stubFonts(page)
+    await page.setViewportSize({ width: 900, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.intro')).toBeVisible()
+    const g = await geometry(page)
+    expect(g.about.width).toBeCloseTo(600, 0)
+    expect(g.about.left + g.about.width / 2).toBeCloseTo(450, 0)
+    expect(g.font).toBe(18)
+    expect(g.intro.right).toBeLessThanOrEqual(g.portrait.left + 1)
+  })
+})
+
+test.describe('Houzz badges when the page is one column', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewport is set explicitly')
+  for (const width of [320, 412, 800]) {
+    test(`${width}px: 2019 and 2020 are the same size, on one line, centred`, async ({ page }) => {
+      await stubFonts(page)
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      const a = (await page.locator('.badge--houzz2019').boundingBox())!
+      const b = (await page.locator('.badge--houzz2020').boundingBox())!
+      const idea = (await page.locator('.badge--idea').boundingBox())!
+      expect(a.y).toBeCloseTo(b.y, 0)
+      expect(a.width).toBeCloseTo(b.width, 0)
+      expect(a.height).toBeCloseTo(b.height, 0)
+      expect(a.x + a.width).toBeLessThan(b.x)
+      expect(b.x - (a.x + a.width)).toBeCloseTo(8, 0)
+      // symmetric about the page centre
+      expect(a.x).toBeCloseTo(width - (b.x + b.width), 0)
+      expect(idea.width).toBeCloseTo(227, 0) // keeps its size and is not stretched
+      // below the Idea badge, not beside it
+      expect(a.y).toBeGreaterThanOrEqual(idea.y + idea.height)
+    })
+  }
 })

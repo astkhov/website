@@ -15,18 +15,20 @@ export function Home() {
   const { headline, tagline } = profile
   return (
     <main className="content">
-      <div className="intro">
-        <p>{headline}</p>
-        <p>{tagline}</p>
-        <div className="intro__story">
-          {bio.map(({ text, indent }) => (
-            <p key={text} className={indent ? 'indent' : undefined}>
-              {text}
-            </p>
-          ))}
+      <div className="about">
+        <div className="intro">
+          <p>{headline}</p>
+          <p>{tagline}</p>
+          <div className="intro__story">
+            {bio.map(({ text, indent }) => (
+              <p key={text} className={indent ? 'indent' : undefined}>
+                {text}
+              </p>
+            ))}
+          </div>
         </div>
+        <img className="portrait" src={asset(homeImages.portrait)} alt={profile.name} />
       </div>
-      <img className="portrait" src={asset(homeImages.portrait)} alt={profile.name} />
       <div className="badges">
         {badges.map(({ key, src, label }) => (
           <img key={key} className={`badge badge--${key}`} src={asset(src)} alt={label} />

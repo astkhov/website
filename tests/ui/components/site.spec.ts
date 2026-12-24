@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { stubFonts } from '../helpers/console'
 
 test.beforeEach(async ({ page }) => {
@@ -7,6 +7,11 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('Main menu', () => {
+  test.beforeEach(async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'Меню' })
+    if (await toggle.isVisible()) await toggle.click()
+  })
+
   const items = [
     { label: 'Главная', href: '#/' },
     { label: 'Портфолио', href: '#/proekty' },
@@ -76,4 +81,74 @@ test.describe('Desktop layout', () => {
     expect(hero!.x).toBeCloseTo(873, 0)
     expect(hero!.x + hero!.width).toBeCloseTo(1440, 0)
   })
+})
+
+test.describe('Dropdown menu when the page is one column', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 })
+    await page.goto('/')
+  })
+
+  const toggle = (page: Page) => page.getByRole('button', { name: 'Меню' })
+  const menu = (page: Page) => page.getByRole('navigation', { name: 'Main' })
+
+  test('starts closed: brand on the left, menu button on the right', async ({ page }) => {
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false')
+    await expect(menu(page)).toBeHidden()
+    const brand = (await page.locator('.brand').boundingBox())!
+    const button = (await toggle(page).boundingBox())!
+    expect(brand.x).toBeLessThan(button.x)
+    expect(button.x + button.width).toBeLessThanOrEqual(800)
+    await expect(page.getByText('ARCHITECTURE & INTERIOR DESIGN')).toBeVisible()
+  })
+
+  test('opens with all items, the current one in yellow', async ({ page }) => {
+    await toggle(page).click()
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true')
+    await expect(menu(page).getByRole('link')).toHaveCount(6)
+    await expect(menu(page).getByRole('link', { name: 'Главная' })).toHaveCSS('color', 'rgb(255, 227, 15)')
+    await expect(menu(page).getByRole('link', { name: 'Пресса' })).toHaveCSS('color', 'rgb(255, 255, 255)')
+  })
+
+  test('closes with the button, Escape, the dimmed area and a chosen item', async ({ page }) => {
+    await toggle(page).click()
+    await toggle(page).click()
+    await expect(menu(page)).toBeHidden()
+
+    await toggle(page).click()
+    await page.keyboard.press('Escape')
+    await expect(menu(page)).toBeHidden()
+
+    await toggle(page).click()
+    await menu(page).click({ position: { x: 5, y: 700 } })
+    await expect(menu(page)).toBeHidden()
+
+    await toggle(page).click()
+    await menu(page).getByRole('link', { name: 'Партнеры' }).click()
+    await expect(page).toHaveURL(/#\/partnery$/)
+    await expect(menu(page)).toBeHidden()
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('widening the window to desktop closes the menu and unlocks scrolling', async ({ page }) => {
+    await toggle(page).click()
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden')
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await expect(toggle(page)).toBeHidden()
+    await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+    await page.setViewportSize({ width: 800, height: 900 })
+    await expect(menu(page)).toBeHidden()
+  })
+
+  test('the header scrolls away with the page', async ({ page }) => {
+    await page.evaluate(() => window.scrollTo(0, 600))
+    expect((await toggle(page).boundingBox())!.y).toBeLessThan(0)
+  })
+})
+
+test('on desktop the menu is always shown and there is no menu button', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'fixed desktop geometry')
+  await page.goto('/')
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Меню' })).toBeHidden()
 })

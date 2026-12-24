@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { stubFonts } from '../helpers/console'
 
 const viewports = [
@@ -32,7 +32,13 @@ for (const vp of viewports) {
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
     })
 
+    // when the page is one column the menu is behind a button
+    const openMenuIfCollapsed = async (page: Page) => {
+      if (vp.width <= 1000) await page.getByRole('button', { name: 'Меню' }).click()
+    }
+
     test('brand, menu, footer text and all links fit within the viewport width', async ({ page }) => {
+      await openMenuIfCollapsed(page)
       const targets = [page.locator('.brand'), page.locator('.menu'), page.locator('.footer__legal'), page.locator('.hero'), ...(await page.getByRole('link').all())]
       for (const el of targets) {
         const box = await el.boundingBox()
@@ -43,7 +49,9 @@ for (const vp of viewports) {
     })
 
     test('all content is present and the footer is reachable', async ({ page }) => {
+      await openMenuIfCollapsed(page)
       await expect(page.getByRole('link')).toHaveCount(11) // 6 menu + 1 email + 4 social
+      if (vp.width <= 1000) await page.keyboard.press('Escape')
       const email = page.getByRole('link', { name: 'lenaasta@mail.ru' })
       await email.scrollIntoViewIfNeeded()
       await expect(email).toBeInViewport()
