@@ -393,6 +393,14 @@ a {
   justify-content: center;
 }
 
+.partners li:focus {
+  outline: none;
+}
+
+.partners__more {
+  display: none;
+}
+
 .partners img {
   max-width: 100%;
   height: 100%;
@@ -723,9 +731,27 @@ a {
     font-size: 26px;
   }
 
+  /* two columns, at most 600px wide; the logos after the first 6 wait for the button */
   .partners {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+    max-width: 600px;
+  }
+
+  .partners li.partners__extra {
+    display: none;
+  }
+
+  .partners__more {
+    display: block;
+    padding: 8px 16px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-size: 18px;
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   .types {

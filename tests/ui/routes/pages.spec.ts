@@ -141,3 +141,59 @@ test('every page has a dark full-width background down to the white footer', asy
     expect((await page.locator('footer').boundingBox())!.y, hash).toBeCloseTo(box.y + box.height, 0)
   }
 })
+
+test.describe('Partners: "Показать больше" when the page is one column', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewport is set explicitly')
+  const logos = (page: Page) => page.locator('.partners li')
+  const more = (page: Page) => page.getByRole('button', { name: 'Показать больше' })
+
+  test.beforeEach(async ({ page }) => {
+    await stubFonts(page)
+    await page.setViewportSize({ width: 412, height: 900 })
+    await page.goto('/#/partnery')
+  })
+
+  test('starts with 6 logos in two columns and the button under them', async ({ page }) => {
+    await expect(logos(page).locator('visible=true')).toHaveCount(6)
+    const xs = new Set((await logos(page).locator('visible=true').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().x)))))
+    expect(xs.size).toBe(2)
+    const last = (await logos(page).nth(5).boundingBox())!
+    const button = (await more(page).boundingBox())!
+    expect(button.y).toBeGreaterThanOrEqual(last.y + last.height)
+    expect(button.x + button.width / 2).toBeCloseTo(206, 0)
+    await expect(more(page)).toHaveCSS('text-decoration-line', 'underline')
+    await expect(more(page)).toHaveCSS('font-size', '18px')
+    await expect(more(page)).toHaveCSS('color', 'rgb(255, 255, 255)')
+  })
+
+  test('shows the other 3, removes the button and moves focus to the first new logo', async ({ page }) => {
+    await more(page).click()
+    await expect(logos(page).locator('visible=true')).toHaveCount(9)
+    await expect(more(page)).toHaveCount(0)
+    await expect(logos(page).nth(6)).toBeFocused()
+  })
+
+  test('coming back to the page starts with 6 again', async ({ page }) => {
+    await more(page).click()
+    await page.goto('/#/')
+    await page.goto('/#/partnery')
+    await expect(logos(page).locator('visible=true')).toHaveCount(6)
+    await expect(more(page)).toBeVisible()
+  })
+
+  test('on a tablet the rows are 600px wide, centred, still two columns', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 900 })
+    const box = (await page.locator('.partners').boundingBox())!
+    expect(box.width).toBeCloseTo(600, 0)
+    expect(box.x + box.width / 2).toBeCloseTo(450, 0)
+    const xs = new Set(await logos(page).locator('visible=true').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().x))))
+    expect(xs.size).toBe(2)
+  })
+})
+
+test('on desktop all 9 partners are shown and there is no button', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'fixed desktop geometry')
+  await page.goto('/#/partnery')
+  await expect(page.locator('.partners li').locator('visible=true')).toHaveCount(9)
+  await expect(page.getByRole('button', { name: 'Показать больше' })).toBeHidden()
+})
