@@ -807,3 +807,109 @@ a {
   height: 1px;
   clip-path: inset(50%);
 }
+
+/* ---------- Dropdown menu when the page is one column ---------- */
+.menu-toggle {
+  display: none;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    position: relative;
+    z-index: 10;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .brand {
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+
+  .brand__name {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .brand__subtitle {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .menu-toggle {
+    display: block;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .menu-toggle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu.menu--open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    height: 100dvh;
+    padding: 24px 16px;
+    background: rgb(36 36 36 / 82%);
+    font-size: 20px;
+    letter-spacing: 0.18em;
+  }
+
+  .menu li {
+    position: relative;
+    height: auto;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .menu a {
+    display: block;
+    padding: 18px 12px;
+  }
+
+  .menu li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 220px;
+    translate: -50% 0;
+    border-bottom: 1px solid var(--white);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu.menu--open {
+      animation: menu-in 0.2s ease-out;
+    }
+  }
+}

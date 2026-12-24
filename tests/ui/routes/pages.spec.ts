@@ -65,7 +65,10 @@ test('project types lead to project pages with downloadable PDFs', async ({ page
 
 test('the menu never leaves for the original site', async ({ page }) => {
   await page.goto('/')
+  const toggle = page.getByRole('button', { name: 'Меню' })
+  if (await toggle.isVisible()) await toggle.click()
   const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
+  await expect(links).toHaveCount(6)
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^#\//)
 })
 
