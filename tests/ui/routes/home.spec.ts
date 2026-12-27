@@ -196,3 +196,22 @@ test.describe('Houzz badges when the page is one column', () => {
     })
   }
 })
+
+test.describe('Years of practice in the text about herself', () => {
+  // practice started in 2008; the number and the word follow the current year
+  for (const [date, phrase] of [
+    ['2026-12-27', 'более 18 лет'],
+    ['2027-01-01', 'более 19 лет'],
+    ['2029-06-15', 'более 21 год '],
+    ['2030-06-15', 'более 22 года '],
+    ['2033-06-15', 'более 25 лет'],
+    ['2039-06-15', 'более 31 год '],
+  ]) {
+    test(`${date}: «${phrase.trim()}»`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(`${date}T12:00:00`))
+      await page.goto('/')
+      await expect(page.locator('.intro__story')).toContainText(`и уже ${phrase}`)
+      await expect(page.locator('.intro__story')).not.toContainText('более 10 лет')
+    })
+  }
+})
