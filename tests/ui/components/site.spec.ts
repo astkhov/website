@@ -264,3 +264,45 @@ test.describe('No empty space below the footer', () => {
     })
   }
 })
+
+test.describe('Page content is centred on the dark background', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewports are set explicitly')
+
+  /** Dark space above and below the content; on narrow screens it starts under the header. */
+  const space = async (page: Page) => {
+    await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((img) => (img as HTMLImageElement).complete))
+    return page.evaluate(() => {
+      const desktop = window.innerWidth > 1000
+      const stage = document.querySelector('.stage')!.getBoundingClientRect()
+      const top = desktop ? stage.top : document.querySelector('.sidebar')!.getBoundingClientRect().bottom
+      // the big Home photo is a full-height backdrop on desktop, part of the content on narrow screens
+      const boxes = [...document.querySelectorAll('main *')]
+        .filter((el) => !el.closest('dialog') && !(desktop && el.closest('.hero')))
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 2 && r.height > 2)
+      return { above: Math.min(...boxes.map((r) => r.top)) - top, below: stage.bottom - Math.max(...boxes.map((r) => r.bottom)) }
+    })
+  }
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'kakoj-proekt/4', 'pressa', 'partnery', 'contacts']
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1001, 700], [412, 839], [800, 1400]]) {
+    test(`${width}x${height}: as much dark space above as below on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const s = await space(page)
+        expect(Math.abs(s.above - s.below), `${hash} above=${s.above} below=${s.below}`).toBeLessThanOrEqual(2)
+        expect(s.above, hash).toBeGreaterThanOrEqual(23)
+      }
+    })
+  }
+
+  test('stays centred after «Показать больше»', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 839 })
+    await page.goto('/#/partnery')
+    await page.getByRole('button', { name: 'Показать больше' }).click()
+    const s = await space(page)
+    expect(Math.abs(s.above - s.below)).toBeLessThanOrEqual(2)
+  })
+})

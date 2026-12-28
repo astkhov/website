@@ -867,6 +867,99 @@ a {
   }
 }
 
+/* ---------- Page content is centred between the top and bottom of the dark stage ---------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 1001px) {
+  .content {
+    align-items: flex-start;
+    padding: 24px 0;
+  }
+
+  /* single blocks sit in the flow, so that they are centred and make a short stage grow */
+  .slideshow {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-left: 109px;
+  }
+
+  .partners {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-left: 12px;
+  }
+
+  .types {
+    position: static;
+  }
+
+  .contacts {
+    position: static;
+    margin-left: 88px;
+  }
+
+  .project {
+    align-items: center;
+    padding-block: 24px;
+  }
+
+  /*
+   * Home and Press keep the original's absolute coordinates. --dy moves the whole
+   * group to the middle: (stage height - group height) / 2 - the group's first top.
+   * The 100% is resolved where --dy is used, against the height of .content.
+   */
+  .stage--home .content {
+    --dy: calc((100% - 438px) / 2 - 231px);
+  }
+
+  .stage--home .intro,
+  .stage--home .portrait {
+    top: calc(var(--dy) + 231px);
+  }
+
+  .stage--home .badge--diploma1 { top: calc(var(--dy) + 509px); }
+  .stage--home .badge--diploma2 { top: calc(var(--dy) + 557px); }
+  .stage--home .badge--idea { top: calc(var(--dy) + 605px); }
+  .stage--home .badge--houzz2019,
+  .stage--home .badge--houzz2020 { top: calc(var(--dy) + 591px); }
+
+  .stage--press .content {
+    --dy: calc((100% - 621px) / 2 - 42px);
+    min-height: 669px;
+  }
+
+  .content > .flourish:first-child {
+    position: absolute;
+    top: calc(var(--dy) + 42px);
+    left: 318px;
+    margin: 0;
+  }
+
+  .press__main { top: calc(var(--dy) + 115px); }
+  .press__thumbs { top: calc(var(--dy) + 177px); }
+  .press__main ~ .flourish { top: calc(var(--dy) + 520px); }
+  .press__site { top: calc(var(--dy) + 601px); }
+}
+
+/* One column: the content is centred between the header and the footer */
+@media (max-width: 1000px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content {
+    flex: 1 0 auto;
+    padding-block: 24px;
+  }
+}
+
 /* Match the original: banners fill their slots, two transparent logos sit on a dark plate */
 .badge--diploma1,
 .badge--diploma2,
