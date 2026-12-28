@@ -31,8 +31,10 @@ export function Sidebar({ active }: { active: string }) {
   return (
     <div className="sidebar">
       <header className="brand">
-        <h1 className="brand__name">{name}</h1>
-        <p className="brand__subtitle">{subtitle}</p>
+        <a className="brand__link" href="#/" onClick={() => setOpen(false)}>
+          <h1 className="brand__name">{name}</h1>
+          <p className="brand__subtitle">{subtitle}</p>
+        </a>
       </header>
 
       <button type="button" className="menu-toggle" aria-label="Меню" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>

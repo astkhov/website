@@ -152,3 +152,38 @@ test('on desktop the menu is always shown and there is no menu button', async ({
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Меню' })).toBeHidden()
 })
+
+test.describe('Brand in the header', () => {
+  const brand = (page: Page) => page.getByRole('link', { name: /ELENA ASTAKHOVA/ })
+
+  for (const part of ['.brand__name', '.brand__subtitle']) {
+    test(`clicking ${part} goes to Home`, async ({ page }) => {
+      await page.goto('/#/partnery')
+      await page.locator(part).click()
+      await expect(page).toHaveURL(/#\/$/)
+      await expect(page.locator('.intro')).toBeVisible()
+    })
+  }
+
+  test('looks like plain text but is a link for mouse and keyboard', async ({ page }) => {
+    await page.goto('/#/partnery')
+    await expect(brand(page)).toHaveCSS('cursor', 'pointer')
+    await expect(brand(page)).toHaveCSS('text-decoration-line', 'none')
+    await expect(brand(page)).toHaveCSS('color', 'rgb(255, 255, 255)')
+    await brand(page).focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#\/$/)
+  })
+
+  test('closes the open menu, also when already on Home', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 })
+    for (const start of ['/#/', '/#/partnery']) {
+      await page.goto(start)
+      const toggle = page.getByRole('button', { name: 'Меню' })
+      await toggle.click()
+      await brand(page).click()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      await expect(page).toHaveURL(/#\/$/)
+    }
+  })
+})
