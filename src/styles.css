@@ -119,6 +119,37 @@ a {
   color: var(--accent);
 }
 
+/* The left block stands 24px further left than on the original, as far as the margin beside the frame allows */
+@media (min-width: 1001px) {
+  .sidebar {
+    /* 100vw includes a classic scrollbar, hence the 8px held back */
+    --shift: min(24px, max(0px, (100vw - 980px) / 2 - 8px));
+  }
+
+  .brand {
+    left: calc(7px - var(--shift));
+  }
+
+  .menu {
+    left: calc(0px - var(--shift));
+  }
+}
+
+/* Too little margin for the full shift: the long menu item takes two lines */
+@media (min-width: 1001px) and (max-width: 1043px) {
+  .menu li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 17px;
+    white-space: normal;
+  }
+
+  .menu a {
+    max-width: 170px;
+  }
+}
+
 /* ---------- Home: content starts 433px into the 1440px design ---------- */
 .intro {
   position: absolute;

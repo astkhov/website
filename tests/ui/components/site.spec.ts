@@ -187,3 +187,51 @@ test.describe('Brand in the header', () => {
     }
   })
 })
+
+test.describe('Desktop left block stands clear of the page content', () => {
+  test.skip(({ isMobile }) => isMobile, 'fixed desktop geometry')
+
+  /** Edges of the menu's real text and the nearest content beside it. */
+  const edges = (page: Page) =>
+    page.evaluate(() => {
+      const textRects = (el: Element) => {
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        return [...range.getClientRects()]
+      }
+      const links = [...document.querySelectorAll('.menu a')]
+      const rects = links.flatMap(textRects)
+      const right = Math.max(...rects.map((r) => r.right))
+      const left = Math.min(...rects.map((r) => r.left))
+      const top = Math.min(...rects.map((r) => r.top))
+      const bottom = Math.max(...rects.map((r) => r.bottom))
+      const beside = [...document.querySelectorAll('main img, main p, main li, main a, main input, main textarea')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 5 && r.bottom > top && r.top < bottom)
+      const long = links.find((a) => a.textContent!.startsWith('Какой'))!
+      return { left, gap: Math.min(...beside.map((r) => r.left)) - right, longLines: textRects(long).length }
+    })
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']
+  for (const width of [1001, 1027, 1043, 1044, 1440]) {
+    test(`${width}px: the menu keeps its distance on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const e = await edges(page)
+        expect(e.gap, hash).toBeGreaterThanOrEqual(18)
+        expect(e.left, hash).toBeGreaterThanOrEqual(0)
+        expect(e.longLines, hash).toBe(width < 1044 ? 2 : 1)
+      }
+    })
+  }
+
+  test('brand and menu move 24px left together', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    const sidebar = (await page.locator('.sidebar').boundingBox())!
+    expect((await page.locator('.brand').boundingBox())!.x - sidebar.x).toBeCloseTo(7 - 24, 0)
+    expect((await page.locator('.menu').boundingBox())!.x - sidebar.x).toBeCloseTo(-24, 0)
+  })
+})
