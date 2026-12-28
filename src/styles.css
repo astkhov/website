@@ -40,8 +40,16 @@ a {
   text-decoration: none;
 }
 
+/* On short pages the dark stage grows, so the footer ends at the bottom of the window */
 .site {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site > .stage {
+  flex: 1 0 auto;
 }
 
 /* ---------- Layout: a centred 980px frame with full-bleed backgrounds ---------- */
@@ -612,7 +620,8 @@ a {
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  height: 340px;
+  /* the social icons end at 72px; 24px of white stays under them */
+  height: 96px;
   margin-left: var(--gutter);
   font-size: 12px;
   line-height: 16px;

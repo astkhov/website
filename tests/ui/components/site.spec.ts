@@ -235,3 +235,32 @@ test.describe('Desktop left block stands clear of the page content', () => {
     expect((await page.locator('.menu').boundingBox())!.x - sidebar.x).toBeCloseTo(-24, 0)
   })
 })
+
+test.describe('No empty space below the footer', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewports are set explicitly')
+
+  const measure = (page: Page) =>
+    page.evaluate(() => {
+      const footer = document.querySelector('footer')!
+      const last = Math.max(...[...footer.querySelectorAll('p, a, svg')].map((el) => el.getBoundingClientRect().bottom))
+      return {
+        below: document.documentElement.scrollHeight - (last + window.scrollY),
+        stageToFooter: footer.getBoundingClientRect().top - document.querySelector('.stage')!.getBoundingClientRect().bottom,
+      }
+    })
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 1400], [412, 839], [800, 1400]]) {
+    test(`${width}x${height}: 24px under the last footer item on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const m = await measure(page)
+        expect(m.below, hash).toBeGreaterThanOrEqual(22)
+        expect(m.below, hash).toBeLessThanOrEqual(26)
+        expect(m.stageToFooter, hash).toBeCloseTo(0, 0)
+      }
+    })
+  }
+})
