@@ -1,11 +1,12 @@
 /** The year the designer started practising; her years of practice are counted from it. */
 export const practiceStartYear = 2008
 
-/** "18 лет", "21 год", "22 года" for the given year. */
+/**
+ * "18 лет", "21 года", "22 лет" for the given year.
+ * The phrase follows «более», so the word is in the genitive case.
+ */
 export function yearsOfPractice(now = new Date()): string {
   const years = now.getFullYear() - practiceStartYear
-  const lastTwo = years % 100
-  const last = years % 10
-  const word = lastTwo >= 11 && lastTwo <= 14 ? 'лет' : last === 1 ? 'год' : last >= 2 && last <= 4 ? 'года' : 'лет'
+  const word = years % 10 === 1 && years % 100 !== 11 ? 'года' : 'лет'
   return `${years} ${word}`
 }
