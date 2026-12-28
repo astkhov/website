@@ -251,14 +251,14 @@ test.describe('No empty space below the footer', () => {
 
   const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']
   for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 1400], [412, 839], [800, 1400]]) {
-    test(`${width}x${height}: 24px under the last footer item on every page`, async ({ page }) => {
+    test(`${width}x${height}: 10px under the last footer item on every page`, async ({ page }) => {
       await page.setViewportSize({ width, height })
       for (const hash of routes) {
         await page.goto(`/#/${hash}`)
         await expect(page.locator('main')).toBeVisible()
         const m = await measure(page)
-        expect(m.below, hash).toBeGreaterThanOrEqual(22)
-        expect(m.below, hash).toBeLessThanOrEqual(26)
+        expect(m.below, hash).toBeGreaterThanOrEqual(8)
+        expect(m.below, hash).toBeLessThanOrEqual(12)
         expect(m.stageToFooter, hash).toBeCloseTo(0, 0)
       }
     })

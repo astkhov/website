@@ -620,8 +620,8 @@ a {
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  /* the social icons end at 72px; 24px of white stays under them */
-  height: 96px;
+  /* 10px of white above and below the 58px of content */
+  height: 78px;
   margin-left: var(--gutter);
   font-size: 12px;
   line-height: 16px;
@@ -632,9 +632,9 @@ a {
   position: absolute;
 }
 
-.footer__legal { top: 31px; left: 271px; }
-.footer__mail { top: 38px; left: 541px; }
-.footer__social { top: 14px; left: 738px; }
+.footer__legal { top: 27px; left: 271px; }
+.footer__mail { top: 34px; left: 541px; }
+.footer__social { top: 10px; left: 738px; }
 .footer__social p { text-align: center; padding-right: 8px; }
 
 .footer__social ul {
@@ -858,7 +858,7 @@ a {
     gap: 12px;
     height: auto;
     margin: 0;
-    padding: 24px 16px;
+    padding: 10px 16px;
     text-align: center;
   }
 
