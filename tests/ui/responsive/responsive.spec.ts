@@ -50,7 +50,7 @@ for (const vp of viewports) {
 
     test('all content is present and the footer is reachable', async ({ page }) => {
       await openMenuIfCollapsed(page)
-      await expect(page.getByRole('link')).toHaveCount(11) // 6 menu + 1 email + 4 social
+      await expect(page.getByRole('link')).toHaveCount(12) // 1 brand + 6 menu + 1 email + 4 social
       if (vp.width <= 1000) await page.keyboard.press('Escape')
       const email = page.getByRole('link', { name: 'lenaasta@mail.ru' })
       await email.scrollIntoViewIfNeeded()

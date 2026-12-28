@@ -80,6 +80,11 @@ a {
   text-align: center;
 }
 
+/* the whole brand leads Home; link colour and underline come from the global rule */
+.brand__link {
+  display: block;
+}
+
 .brand__name {
   font-family: var(--font-head);
   font-weight: 400;
