@@ -187,3 +187,122 @@ test.describe('Brand in the header', () => {
     }
   })
 })
+
+test.describe('Desktop left block stands clear of the page content', () => {
+  test.skip(({ isMobile }) => isMobile, 'fixed desktop geometry')
+
+  /** Edges of the menu's real text and the nearest content beside it. */
+  const edges = (page: Page) =>
+    page.evaluate(() => {
+      const textRects = (el: Element) => {
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        return [...range.getClientRects()]
+      }
+      const links = [...document.querySelectorAll('.menu a')]
+      const rects = links.flatMap(textRects)
+      const right = Math.max(...rects.map((r) => r.right))
+      const left = Math.min(...rects.map((r) => r.left))
+      const top = Math.min(...rects.map((r) => r.top))
+      const bottom = Math.max(...rects.map((r) => r.bottom))
+      const beside = [...document.querySelectorAll('main img, main p, main li, main a, main input, main textarea')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 5 && r.bottom > top && r.top < bottom)
+      const long = links.find((a) => a.textContent!.startsWith('Какой'))!
+      return { left, gap: Math.min(...beside.map((r) => r.left)) - right, longLines: textRects(long).length }
+    })
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']
+  for (const width of [1001, 1027, 1043, 1044, 1440]) {
+    test(`${width}px: the menu keeps its distance on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const e = await edges(page)
+        expect(e.gap, hash).toBeGreaterThanOrEqual(18)
+        expect(e.left, hash).toBeGreaterThanOrEqual(0)
+        expect(e.longLines, hash).toBe(width < 1044 ? 2 : 1)
+      }
+    })
+  }
+
+  test('brand and menu move 24px left together', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    const sidebar = (await page.locator('.sidebar').boundingBox())!
+    expect((await page.locator('.brand').boundingBox())!.x - sidebar.x).toBeCloseTo(7 - 24, 0)
+    expect((await page.locator('.menu').boundingBox())!.x - sidebar.x).toBeCloseTo(-24, 0)
+  })
+})
+
+test.describe('No empty space below the footer', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewports are set explicitly')
+
+  const measure = (page: Page) =>
+    page.evaluate(() => {
+      const footer = document.querySelector('footer')!
+      const last = Math.max(...[...footer.querySelectorAll('p, a, svg')].map((el) => el.getBoundingClientRect().bottom))
+      return {
+        below: document.documentElement.scrollHeight - (last + window.scrollY),
+        stageToFooter: footer.getBoundingClientRect().top - document.querySelector('.stage')!.getBoundingClientRect().bottom,
+      }
+    })
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'pressa', 'partnery', 'contacts']
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 1400], [412, 839], [800, 1400]]) {
+    test(`${width}x${height}: 4px under the last footer item on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const m = await measure(page)
+        expect(m.below, hash).toBeGreaterThanOrEqual(3)
+        expect(m.below, hash).toBeLessThanOrEqual(6)
+        expect(m.stageToFooter, hash).toBeCloseTo(0, 0)
+      }
+    })
+  }
+})
+
+test.describe('Page content is centred on the dark background', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewports are set explicitly')
+
+  /** Dark space above and below the content; on narrow screens it starts under the header. */
+  const space = async (page: Page) => {
+    await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((img) => (img as HTMLImageElement).complete))
+    return page.evaluate(() => {
+      const desktop = window.innerWidth > 1000
+      const stage = document.querySelector('.stage')!.getBoundingClientRect()
+      const top = desktop ? stage.top : document.querySelector('.sidebar')!.getBoundingClientRect().bottom
+      // the big Home photo is a full-height backdrop on desktop, part of the content on narrow screens
+      const boxes = [...document.querySelectorAll('main *')]
+        .filter((el) => !el.closest('dialog') && !(desktop && el.closest('.hero')))
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 2 && r.height > 2)
+      return { above: Math.min(...boxes.map((r) => r.top)) - top, below: stage.bottom - Math.max(...boxes.map((r) => r.bottom)) }
+    })
+  }
+
+  const routes = ['', 'proekty', 'kakoj-proekt', 'kakoj-proekt/1', 'kakoj-proekt/4', 'pressa', 'partnery', 'contacts']
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1001, 700], [412, 839], [800, 1400]]) {
+    test(`${width}x${height}: as much dark space above as below on every page`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      for (const hash of routes) {
+        await page.goto(`/#/${hash}`)
+        await expect(page.locator('main')).toBeVisible()
+        const s = await space(page)
+        expect(Math.abs(s.above - s.below), `${hash} above=${s.above} below=${s.below}`).toBeLessThanOrEqual(2)
+        expect(s.above, hash).toBeGreaterThanOrEqual(23)
+      }
+    })
+  }
+
+  test('stays centred after «Показать больше»', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 839 })
+    await page.goto('/#/partnery')
+    await page.getByRole('button', { name: 'Показать больше' }).click()
+    const s = await space(page)
+    expect(Math.abs(s.above - s.below)).toBeLessThanOrEqual(2)
+  })
+})

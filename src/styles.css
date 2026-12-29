@@ -40,8 +40,16 @@ a {
   text-decoration: none;
 }
 
+/* On short pages the dark stage grows, so the footer ends at the bottom of the window */
 .site {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site > .stage {
+  flex: 1 0 auto;
 }
 
 /* ---------- Layout: a centred 980px frame with full-bleed backgrounds ---------- */
@@ -117,6 +125,37 @@ a {
 
 .menu a.active {
   color: var(--accent);
+}
+
+/* The left block stands 24px further left than on the original, as far as the margin beside the frame allows */
+@media (min-width: 1001px) {
+  .sidebar {
+    /* 100vw includes a classic scrollbar, hence the 8px held back */
+    --shift: min(24px, max(0px, (100vw - 980px) / 2 - 8px));
+  }
+
+  .brand {
+    left: calc(7px - var(--shift));
+  }
+
+  .menu {
+    left: calc(0px - var(--shift));
+  }
+}
+
+/* Too little margin for the full shift: the long menu item takes two lines */
+@media (min-width: 1001px) and (max-width: 1043px) {
+  .menu li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 17px;
+    white-space: normal;
+  }
+
+  .menu a {
+    max-width: 170px;
+  }
 }
 
 /* ---------- Home: content starts 433px into the 1440px design ---------- */
@@ -581,7 +620,8 @@ a {
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  height: 340px;
+  /* 4px of white above and below the 58px of content */
+  height: 66px;
   margin-left: var(--gutter);
   font-size: 12px;
   line-height: 16px;
@@ -592,9 +632,9 @@ a {
   position: absolute;
 }
 
-.footer__legal { top: 31px; left: 271px; }
-.footer__mail { top: 38px; left: 541px; }
-.footer__social { top: 14px; left: 738px; }
+.footer__legal { top: 21px; left: 271px; }
+.footer__mail { top: 28px; left: 541px; }
+.footer__social { top: 4px; left: 738px; }
 .footer__social p { text-align: center; padding-right: 8px; }
 
 .footer__social ul {
@@ -815,15 +855,108 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     height: auto;
     margin: 0;
-    padding: 24px 16px;
+    padding: 4px 16px;
     text-align: center;
   }
 
   .footer > * {
     position: static;
+  }
+}
+
+/* ---------- Page content is centred between the top and bottom of the dark stage ---------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 1001px) {
+  .content {
+    align-items: flex-start;
+    padding: 24px 0;
+  }
+
+  /* single blocks sit in the flow, so that they are centred and make a short stage grow */
+  .slideshow {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-left: 109px;
+  }
+
+  .partners {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-left: 12px;
+  }
+
+  .types {
+    position: static;
+  }
+
+  .contacts {
+    position: static;
+    margin-left: 88px;
+  }
+
+  .project {
+    align-items: center;
+    padding-block: 24px;
+  }
+
+  /*
+   * Home and Press keep the original's absolute coordinates. --dy moves the whole
+   * group to the middle: (stage height - group height) / 2 - the group's first top.
+   * The 100% is resolved where --dy is used, against the height of .content.
+   */
+  .stage--home .content {
+    --dy: calc((100% - 438px) / 2 - 231px);
+  }
+
+  .stage--home .intro,
+  .stage--home .portrait {
+    top: calc(var(--dy) + 231px);
+  }
+
+  .stage--home .badge--diploma1 { top: calc(var(--dy) + 509px); }
+  .stage--home .badge--diploma2 { top: calc(var(--dy) + 557px); }
+  .stage--home .badge--idea { top: calc(var(--dy) + 605px); }
+  .stage--home .badge--houzz2019,
+  .stage--home .badge--houzz2020 { top: calc(var(--dy) + 591px); }
+
+  .stage--press .content {
+    --dy: calc((100% - 621px) / 2 - 42px);
+    min-height: 669px;
+  }
+
+  .content > .flourish:first-child {
+    position: absolute;
+    top: calc(var(--dy) + 42px);
+    left: 318px;
+    margin: 0;
+  }
+
+  .press__main { top: calc(var(--dy) + 115px); }
+  .press__thumbs { top: calc(var(--dy) + 177px); }
+  .press__main ~ .flourish { top: calc(var(--dy) + 520px); }
+  .press__site { top: calc(var(--dy) + 601px); }
+}
+
+/* One column: the content is centred between the header and the footer */
+@media (max-width: 1000px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content {
+    flex: 1 0 auto;
+    padding-block: 24px;
   }
 }
 
